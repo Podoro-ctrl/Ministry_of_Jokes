@@ -1,5 +1,6 @@
-def test_intentional_failure():
+def test_placeholder():
     """
-    This test is *meant* to fail to test our CI/CR loop.
+    This is a placeholder test to ensure pytest
+    passes on the initial CI run in ICE 2.
     """
-    assert "The Ministry" == "A silly place"
+    assert True

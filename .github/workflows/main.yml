@@ -2,7 +2,7 @@ name: MOJ CI Pipeline
 
 on:
   push:
-  pull-request:
+  pull_request:
     branches: ["main"]
 
 jobs:

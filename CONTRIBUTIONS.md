@@ -20,3 +20,28 @@ and some may even choose to skip it for whatever reason. They might also have di
 that might interfere with running the test properly in a replicable manner. And when things aren't tested properly, 
 that means problems may escape and flow through, which means the whole workflow is a liability. 
 Unlike engineers, automation, once properly hooked up, can be trusted to always run the tests properly.
+
+#### ICE 2: The CI/CR "Fire Drill"
+* **Date:** 2025-10-22
+* **Team Members Present:** `@al47`, `@jonlongf`, `@liansia`, `@tyrimedio`
+* **Roles:**
+    * Repo Admin: `@jonlongf`
+    * Process Lead: `@liansia`
+    * Dev Crew: `@al47`, `@tyrimedio`
+* **Summary of In-Class Work:** We successfully validated our team's CI/CR
+process.
+    1. `Dev Crew` pushed `main.yml` and got a **Green Check ✅ **.
+    2. `Dev Crew` pushed a failing test, getting a **Red X ❌ **.
+    3. `Process Lead` opened a PR and assigned all members.
+    4. The entire team commented, and the `Repo Admin` formally
+**"Requested Changes"  **.
+    5. `Dev Crew` pushed the fix, getting a new **Green Check ✅ **.
+    6. `Repo Admin` **"Approved" 👍 ** the PR.
+* **Evidence & Reflection:** We just proved our *team's process* works.
+How does this in-class "validation sprint" help de-risk the *individual*
+homework, where every member has to do this loop themselves?
+* **Homework Evidence Links (To be filled out by 11:59 PM):**
+    * `@al47`: [Link to member1's individual demo PR]
+    * `@jonlongf`: [Link to member2's individual demo PR]
+    * `@liansia`: [Link to member3's individual demo PR]
+    * `@tyrimedio`: [Link to member4's individual demo PR]

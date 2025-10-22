@@ -41,7 +41,7 @@ process.
 How does this in-class "validation sprint" help de-risk the *individual*
 homework, where every member has to do this loop themselves?
 * **Homework Evidence Links (To be filled out by 11:59 PM):**
-    * `@al47`: [Link to member1's individual demo PR]
-    * `@jonlongf`: [Link to member2's individual demo PR]
-    * `@liansia`: [Link to member3's individual demo PR]
+    * `@al47`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/6
+    * `@jonlongf`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/4
+    * `@liansia`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/5
     * `@tyrimedio`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/3

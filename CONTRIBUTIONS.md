@@ -44,4 +44,4 @@ homework, where every member has to do this loop themselves?
     * `@al47`: [Link to member1's individual demo PR]
     * `@jonlongf`: [Link to member2's individual demo PR]
     * `@liansia`: [Link to member3's individual demo PR]
-    * `@tyrimedio`: [Link to member4's individual demo PR]
+    * `@tyrimedio`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/3

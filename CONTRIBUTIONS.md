@@ -40,6 +40,13 @@ process.
 * **Evidence & Reflection:** We just proved our *team's process* works.
 How does this in-class "validation sprint" help de-risk the *individual*
 homework, where every member has to do this loop themselves?
+
+We offload the risk of testing whether whatever we are working on works properly to the runner, 
+which automatically reruns the tests everytime something is pushed. It also gives us proper logs, 
+so we know better where, when, and why something went wrong. This, along with at least one reviewer 
+overseeing if anything went wrong, de-risks pulling any bad code to main and mitigates any
+problems that it would cause us later had the bad code been pulled to main.
+
 * **Homework Evidence Links (To be filled out by 11:59 PM):**
     * `@al47`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/6
     * `@jonlongf`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/4

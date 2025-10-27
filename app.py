@@ -8,8 +8,11 @@ basedir = os.path.abspath(os.path.dirname(__file__))
 
 app = Flask(__name__)
 
+db = SQLAlchemy(app)
+migrate = Migrate(app, db)
 
-# --- Database Configuration ---
+import models from project import models
+
 # Use SQLite. The database file will be named 'moj.db'
 # and stored in the same directory as this file.
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(basedir, 'moj.db')

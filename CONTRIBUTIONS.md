@@ -20,3 +20,35 @@ and some may even choose to skip it for whatever reason. They might also have di
 that might interfere with running the test properly in a replicable manner. And when things aren't tested properly, 
 that means problems may escape and flow through, which means the whole workflow is a liability. 
 Unlike engineers, automation, once properly hooked up, can be trusted to always run the tests properly.
+
+#### ICE 2: The CI/CR "Fire Drill"
+* **Date:** 2025-10-22
+* **Team Members Present:** `@al47`, `@jonlongf`, `@liansia`, `@tyrimedio`
+* **Roles:**
+    * Repo Admin: `@jonlongf`
+    * Process Lead: `@liansia`
+    * Dev Crew: `@al47`, `@tyrimedio`
+* **Summary of In-Class Work:** We successfully validated our team's CI/CR
+process.
+    1. `Dev Crew` pushed `main.yml` and got a **Green Check ✅ **.
+    2. `Dev Crew` pushed a failing test, getting a **Red X ❌ **.
+    3. `Process Lead` opened a PR and assigned all members.
+    4. The entire team commented, and the `Repo Admin` formally
+**"Requested Changes"  **.
+    5. `Dev Crew` pushed the fix, getting a new **Green Check ✅ **.
+    6. `Repo Admin` **"Approved" 👍 ** the PR.
+* **Evidence & Reflection:** We just proved our *team's process* works.
+How does this in-class "validation sprint" help de-risk the *individual*
+homework, where every member has to do this loop themselves?
+
+We offload the risk of testing whether whatever we are working on works properly to the runner, 
+which automatically reruns the tests everytime something is pushed. It also gives us proper logs, 
+so we know better where, when, and why something went wrong. This, along with at least one reviewer 
+overseeing if anything went wrong, de-risks pulling any bad code to main and mitigates any
+problems that it would cause us later had the bad code been pulled to main.
+
+* **Homework Evidence Links (To be filled out by 11:59 PM):**
+    * `@al47`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/6
+    * `@jonlongf`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/4
+    * `@liansia`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/5
+    * `@tyrimedio`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/3

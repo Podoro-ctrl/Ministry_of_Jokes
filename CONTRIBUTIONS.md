@@ -20,3 +20,13 @@ and some may even choose to skip it for whatever reason. They might also have di
 that might interfere with running the test properly in a replicable manner. And when things aren't tested properly, 
 that means problems may escape and flow through, which means the whole workflow is a liability. 
 Unlike engineers, automation, once properly hooked up, can be trusted to always run the tests properly.
+
+#### ICE 7: The Ministry's Filing Cabinet
+* **Date:** 2025-10-27
+* **Team Members Present:** `@al47`, `@jonlongf`, `@liansia`, `@tyrimedio`
+* **Roles:**
+    * Repo Admin: `@al47`
+    * Process Lead: `@tyrimedio`
+    * Dev Crew: `@jonlongf`, `@liansia`
+* **Summary of Work:** Installed and configured SQLAlchemy and Flask-Migrate. Defined User and Jokes and ran initial migration to gen moj.db
+* **Evidence & Reflection:** The upgrade function applies migration changes to the database. while downgrade reverses the changes

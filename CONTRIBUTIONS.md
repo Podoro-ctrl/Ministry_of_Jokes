@@ -62,3 +62,13 @@ problems that it would cause us later had the bad code been pulled to main.
     * Dev Crew: `@jonlongf`, `@liansia`
 * **Summary of Work:** Installed and configured SQLAlchemy and Flask-Migrate. Defined User and Jokes and ran initial migration to gen moj.db
 * **Evidence & Reflection:** The upgrade function applies migration changes to the database. while downgrade reverses the changes
+
+#### ICE 8: Enforcing Quality (The Refactoring Workshop)
+* **Date:** 2025-10-29
+* **Team Members Present:** `@al47`, `@jonlongf`, `@liansia`, `@tyrimedio`
+* **Roles:**
+    * Repo Admin: `@al47`
+    * Process Lead: `@tyrimedio`
+    * Dev Crew: `@jonlongf`, `@liansia`
+* **Summary of Work:** Refactored the project from a single app.py file into a modular moj/ package for better scalability. fixed all import errors, migrated models, implemented the projects first quality gate.
+* **Evidence & Reflection:** as a team we agreed that pytest provides more immediate value to our workflow because it confirms the app’s core functionality after every change.

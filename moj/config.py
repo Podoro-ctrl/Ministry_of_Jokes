@@ -14,7 +14,4 @@ class Config:
         or 'sqlite:///' + os.path.join(basedir, 'app.db')
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-<<<<<<< HEAD
-=======
-
->>>>>>> c926e952ccff4d6e592b358f85d1904a77be26da
+    

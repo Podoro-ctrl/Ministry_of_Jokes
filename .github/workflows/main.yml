@@ -29,6 +29,7 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}/FA25-SE1-Team20-moj
           FLASK_APP: moj
         run: |
+          export PYTHONPATH=$PYTHONPATH:$(pwd)
           pytest
 
   lint: # This is our NEW job

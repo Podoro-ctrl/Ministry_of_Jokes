@@ -52,3 +52,13 @@ problems that it would cause us later had the bad code been pulled to main.
     * `@jonlongf`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/4
     * `@liansia`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/5
     * `@tyrimedio`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/3
+
+#### ICE 7: The Ministry's Filing Cabinet
+* **Date:** 2025-10-27
+* **Team Members Present:** `@al47`, `@jonlongf`, `@liansia`, `@tyrimedio`
+* **Roles:**
+    * Repo Admin: `@al47`
+    * Process Lead: `@tyrimedio`
+    * Dev Crew: `@jonlongf`, `@liansia`
+* **Summary of Work:** Installed and configured SQLAlchemy and Flask-Migrate. Defined User and Jokes and ran initial migration to gen moj.db
+* **Evidence & Reflection:** The upgrade function applies migration changes to the database. while downgrade reverses the changes

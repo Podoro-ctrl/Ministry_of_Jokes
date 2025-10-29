@@ -1,6 +1,7 @@
 # Import the 'db' object from your main application file
 # (e.g., from app import db  OR  from project import db)
-from app import db
+# In moj/models.py
+from moj import db
 import datetime
 
 class User(db.Model):

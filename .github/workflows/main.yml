@@ -24,7 +24,6 @@ jobs:
           python -m pip install pytest pytest-flask
 
       - name: Run tests with pytest
-        working-directory: FA25-SE1-Team20-moj
         env:
           PYTHONPATH: ${{ github.workspace }}/FA25-SE1-Team20-moj
           FLASK_APP: moj

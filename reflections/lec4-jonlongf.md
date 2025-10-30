@@ -1,4 +1,4 @@
-# HW8 Linter Reflection: @your-username
+# HW8 Linter Reflection: @jonlongf
 
 * **File(s) I cleaned:** tests/conftest.py and tests/test_models.py
 

@@ -25,10 +25,10 @@ jobs:
 
       - name: Run tests with pytest
         env:
-          PYTHONPATH: ${{ github.workspace }}/FA25-SE1-Team20-moj
+          PYTHONPATH: ${{ github.workspace }}
           FLASK_APP: moj
         run: |
-          pytest
+          pytest -q
 
   lint: # This is our NEW job
     name: Lint

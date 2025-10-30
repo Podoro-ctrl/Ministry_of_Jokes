@@ -1,9 +1,9 @@
-# Import the 'db' object from your main application file
-# (e.g., from app import db  OR  from project import db)
-from app import db
+from moj import db
 import datetime
 
+
 class User(db.Model):
+    """User model representing registered users."""
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(64), index=True, unique=True, nullable=False)
     email = db.Column(db.String(120), index=True, unique=True, nullable=False)
@@ -13,14 +13,20 @@ class User(db.Model):
     jokes = db.relationship('Joke', backref='author', lazy='dynamic')
 
     def __repr__(self):
-        return '<User {}>'.format(self.username)
+        return f'<User {self.username}>'
+
 
 class Joke(db.Model):
+    """Joke model representing a user-submitted joke."""
     id = db.Column(db.Integer, primary_key=True)
     body = db.Column(db.String(280), nullable=False)
-    timestamp = db.Column(db.DateTime, index=True, default=datetime.datetime.utcnow)
+    timestamp = db.Column(
+        db.DateTime,
+        index=True,
+        default=datetime.datetime.utcnow
+    )
     # 'user.id' refers to the 'user' table and its 'id' column
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
 
     def __repr__(self):
-        return '<Joke {}>'.format(self.body)
+        return f'<Joke {self.body}>'

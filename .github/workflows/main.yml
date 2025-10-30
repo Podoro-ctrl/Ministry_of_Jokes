@@ -20,9 +20,33 @@ jobs:
 
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          python -m pip install -r requirements.txt
+          python -m pip install pytest pytest-flask
 
       - name: Run tests with pytest
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          FLASK_APP: moj
         run: |
-          pytest
+          pytest -q
+
+  lint: # This is our NEW job
+    name: Lint
+    runs-on: self-hosted
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install flake8
+
+      - name: Run flake8
+        run: |
+          # Stop the build if there are Python style errors
+          flake8 . --count --show-source --statistics

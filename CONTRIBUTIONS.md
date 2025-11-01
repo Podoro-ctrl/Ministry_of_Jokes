@@ -72,3 +72,19 @@ problems that it would cause us later had the bad code been pulled to main.
     * Dev Crew: `@jonlongf`, `@liansia`
 * **Summary of Work:** Refactored the project from a single app.py file into a modular moj/ package for better scalability. fixed all import errors, migrated models, implemented the projects first quality gate.
 * **Evidence & Reflection:** as a team we agreed that pytest provides more immediate value to our workflow because it confirms the app’s core functionality after every change.
+
+#### HW 3: The Linter Audit
+* **Date:** 2025-11-1
+* **Team Members & Files Cleaned:**
+    * `moj/__init__.py`: xx
+    * `moj/config.py`: xx
+    * `moj/models.py`: xx
+    * `moj/routes.py`: `@liansia`
+    * `tests/conftest.py`: `@trimedio`
+    * `tests/test_models.py`: `@trimedio`
+* **Reflection Files Submitted:**
+    * [x] `reflections/lec4-@al47.md`
+    * [x] `reflections/lec4-@jonlongf.md`
+    * [x] `reflections/lec4-@liansia.md`
+    * [x] `reflections/lec4-@trimedio.md`
+* **Summary of Work:** The team audited all existing .py files to fix style errors *locally*. Once all files were clean and reflections were submitted, the Process Lead added the `lint` job to `main.yml`, which passed on its first run.

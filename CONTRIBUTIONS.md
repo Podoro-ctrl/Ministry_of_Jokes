@@ -76,12 +76,12 @@ problems that it would cause us later had the bad code been pulled to main.
 #### HW 3: The Linter Audit
 * **Date:** 2025-11-1
 * **Team Members & Files Cleaned:**
-    * `moj/__init__.py`: xx
-    * `moj/config.py`: xx
-    * `moj/models.py`: xx
+    * `moj/__init__.py`: `@al47`
+    * `moj/config.py`: `@al47`
+    * `moj/models.py`: `@liansia`
     * `moj/routes.py`: `@liansia`
-    * `tests/conftest.py`: `@trimedio`
-    * `tests/test_models.py`: `@trimedio`
+    * `tests/conftest.py`: `@trimedio`, `@jonlongf`
+    * `tests/test_models.py`: `@trimedio`, `@jonlongf`
 * **Reflection Files Submitted:**
     * [x] `reflections/lec4-@al47.md`
     * [x] `reflections/lec4-@jonlongf.md`

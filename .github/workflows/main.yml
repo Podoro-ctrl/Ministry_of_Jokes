@@ -20,8 +20,6 @@ jobs:
 
       - name: Install dependencies
         run: |
-          python -m venv venv
-          source venv/bin/activate
           python -m pip install -r requirements.txt
           python -m pip install pytest pytest-flask
 
@@ -30,7 +28,6 @@ jobs:
           PYTHONPATH: ${{ github.workspace }}
           FLASK_APP: moj
         run: |
-          source venv/bin/activate
           export FLASK_APP=moj
           export PYTHONPATH="${PYTHONPATH}:$(pwd)"
           pytest
@@ -49,12 +46,9 @@ jobs:
 
       - name: Install dependencies
         run: |         
-          python -m venv venv
-          source venv/bin/activate
           pip install -r requirements.txt
          
       - name: Run flake8
         run: |
-          source venv/bin/activate
           # Stop the build if there are Python style errors
           flake8 . --count --show-source --statistics

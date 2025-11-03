@@ -26,9 +26,6 @@ jobs:
           python -m pip install pytest pytest-flask
 
       - name: Run tests with pytest
-        env:
-          PYTHONPATH: ${{ github.workspace }}
-          FLASK_APP: moj
         run: |
           source venv/bin/activate
           export FLASK_APP=moj

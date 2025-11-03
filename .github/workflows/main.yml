@@ -24,11 +24,11 @@ jobs:
           python -m pip install pytest pytest-flask
 
       - name: Run tests with pytest
-        env:
-          PYTHONPATH: ${{ github.workspace }}
-          FLASK_APP: moj
         run: |
-          pytest -q
+          source venv/bin/activate
+          export FLASK_APP=moj
+          export PYTHONPATH="${PYTHONPATH}:$(pwd)"
+          pytest
 
   lint: # This is our NEW job
     name: Lint

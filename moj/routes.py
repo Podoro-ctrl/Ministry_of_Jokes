@@ -2,32 +2,32 @@ from moj import app
 from flask import render_template, redirect, url_for, request, abort
 from flask_login import login_user, logout_user, current_user, login_required
 from moj.models import User, Joke
-
+from flask import render_template, redirect, url_for, request, flash # <-- Add 'flash'
+from moj.models import User, Joke
+from moj import db # <-- NEW
+from moj.forms import LoginForm, RegistrationForm # <-- NEW
 
 @app.route('/')
 @app.route('/index')
-@login_required  # <-- Note: The index is now protected
+@login_required # <-- Now the index requires you to be logged in!
 def index():
-    """The main 'Hello World' route."""
-    return "Ministry of Jokes is now serioulsy open! Seriuosly."
+    return render_template('index.html', title='Home')
 
-
-@app.route('/login')
+@app.route('/login', methods=['GET', 'POST'])
 def login():
-    """
-    This is the "hardcoded" placeholder from the lecture.
-    Your team will REPLACE this in the ICE.
-    """
-    # TODO: Build a real login form!
+    if current_user.is_authenticated:
+        return redirect(url_for('index'))
 
-    # 1. Get the one user from our DB (we'll assume it's user 1)
-    user = User.query.get(1)
+    form = LoginForm() # <-- Instantiate the form
+    if form.validate_on_submit():
+        user = User.query.filter_by(username=form.username.data).first()
+        if user is None or not user.check_password(form.password.data):
+            flash('Invalid username or password')
+            return redirect(url_for('login'))
+        login_user(user, remember=form.remember_me.data)
+        return redirect(url_for('index'))
 
-    # 2. "Log them in" using flask-login
-    login_user(user)
-
-    # 3. Send them to the index page
-    return redirect(url_for('index'))
+    return render_template('login.html', title='Sign In', form=form) # <-- Pass 'form'
 
 
 @app.route('/logout')
@@ -50,3 +50,19 @@ def admin_panel():
         abort(403)  # "Forbidden" error
 
     return "Welcome to the ADMIN PANEL, {}.".format(current_user.username)
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    if current_user.is_authenticated:
+        return redirect(url_for('index'))
+
+    form = RegistrationForm() # <-- Instantiate the form
+    if form.validate_on_submit():
+        user = User(username=form.username.data, email=form.email.data)
+        user.set_password(form.password.data)
+        db.session.add(user)
+        db.session.commit()
+        flash('Congratulations, you are now a registered user!')
+        return redirect(url_for('login'))
+
+    return render_template('register.html', title='Register', form=form) # <-- Pass 'form'

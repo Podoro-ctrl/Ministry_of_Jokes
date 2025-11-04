@@ -66,3 +66,17 @@ def register():
         return redirect(url_for('login'))
 
     return render_template('register.html', title='Register', form=form)  # Pass 'form'
+
+@app.route('/change_password', methods=['GET', 'POST'])
+@login_required # 1. They must be logged in...
+def change_password():
+    form = ChangePassword() # Instantiate the form
+    if form.validate_on_submit():
+        if (current_user.password == form.old_password.data):
+            current_user.set_password(form.password.data)
+            db.session.commit()
+            flash('Your password has been updated successfully.')
+            return render_template('change_password.html', title='Change Password', form=form)
+        else:
+            flash('Incorrect old password.')
+            return 'Please try again.'

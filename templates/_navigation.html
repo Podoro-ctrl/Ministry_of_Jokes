@@ -6,7 +6,7 @@
   <a href="{{ url_for('register') }}">Register</a>
   {% else %}
   <a href="{{ url_for('staff_lounge') }}">Staff Lounge</a>
-
+  <a href="{{ url_for('change_password') }}">Change Password</a>
   {% if current_user.role == 'admin' %}
   <a href="{{ url_for('admin_panel') }}">Admin</a>
   {% endif %}

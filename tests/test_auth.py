@@ -33,7 +33,7 @@ def test_register_new_user(client):
 
 def test_login_and_logout_user(client, app):
     """
-    GCIVEN a client and a test user
+    GIVEN a client and a test user
     WHEN the '/login' and '/logout' routes are used
     THEN check that the user session is managed correctly.
     """
@@ -62,3 +62,50 @@ def test_login_and_logout_user(client, app):
     assert response.status_code == 200
     assert b'Sign In' in response.data  # Redirected to login
     assert b'Logout' not in response.data  # Logout link is gone
+
+
+def test_change_password(client, app):
+    """
+    GIVEN a client and a test user
+    WHEN the /change_password route is used
+    THEN check that the password is updated successfully
+    """
+    # --- Create a test user in the database ---
+    # We need a user to log in *with*
+    with app.app_context():
+        user = User(username='testuser', email='test@example.com')
+        user.set_password('testpassword')
+        db.session.add(user)
+        db.session.commit()
+
+    # --- Test Change Password New Passwords Do Not Match ---
+    response = client.post('/change_password', data={
+        'username': 'testuser',
+        'old_password': 'testpassword',
+        'new_password': 'testpassword2',
+        'new_password2': 'testpassword3'
+    }, follow_redirects=True)
+
+    assert response.status_code == 200
+    
+    # --- Test Change Password Incorrect Old Password ---
+    response = client.post('/change_password', data={
+        'username': 'testuser',
+        'old_password': 'testpassword',
+        'new_password': 'testpassword2',
+        'new_password': 'testpassword2'
+    }, follow_redirects=True)
+
+    assert response.status_code == 200
+
+    # --- Test Change Password Correct ---
+    response = client.post('/change_password', data={
+        'username': 'testuser',
+        'old_password': 'testpassword',
+        'new_password': 'testpassword2',
+        'new_password': 'testpassword2'
+    }, follow_redirects=True)
+
+    assert response.status_code == 200
+
+

@@ -1,0 +1,52 @@
+This is the "AuthN/AuthZ Backend" kit for ICE 9.
+
+It provides all the completed code from Lecture 5, allowing your team to
+focus on the "frontend" (forms) during the ICE.
+
+FILE MANIFEST:
+================
+.flaskenv:
+    - NEW: Public config for the Flask runner.
+    - Sets FLASK_APP=moj and FLASK_DEBUG=1.
+    - Now you can just type 'flask run'!
+
+moj/__init__.py:
+    - CONTAINS: The Flask 'app' and 'db' objects.
+    - NEW: Initializes the 'LoginManager' and sets 'login.login_view'.
+
+moj/config.py:
+    - CONTAINS: Standard app configuration.
+    - NEW: Adds the 'SECRET_KEY'. This is CRITICAL for Flask-WTF.
+
+moj/models.py:
+    - CONTAINS: The 'User' and 'Joke' models.
+    - NEW: 'User' model is updated with:
+        - 'UserMixin' for session management.
+        - 'password_hash' and 'role' columns.
+        - 'set_password()' and 'check_password()' methods.
+        - The '@login.user_loader' function.
+
+moj/routes.py:
+    - CONTAINS: The routes from the end of the lecture.
+    - 'index' now uses render_template().
+    - 'login' is a "hardcoded" placeholder (you will replace this).
+    - 'logout' is functional.
+    - 'staff_lounge' and 'admin_panel' are protected route examples.
+
+templates/...
+    - All HTML templates ('base.html', '_navigation.html', 'index.html',
+      'login.html', 'register.html') are provided.
+
+tests/conftest.py:
+    - NEW: Updated to automatically create/drop an in-memory database
+      for each test and to disable CSRF for easier form testing.
+
+tests/test_routes.py:
+    - CONTAINS: The original 'hello_world' test.
+    - NOTE: This test now correctly checks for a 302 (redirect) since
+      the index page now requires a login.
+
+tests/test_auth.py:
+    - NEW: This is the "WE" scaffolding for your A09 homework.
+    - It contains complete, working tests for the 'register' and 'login'
+      routes that you will build in the ICE.

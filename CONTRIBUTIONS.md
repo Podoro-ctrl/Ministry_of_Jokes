@@ -88,3 +88,18 @@ problems that it would cause us later had the bad code been pulled to main.
     * [x] `reflections/lec4-@liansia.md`
     * [x] `reflections/lec4-@trimedio.md`
 * **Summary of Work:** The team audited all existing .py files to fix style errors *locally*. Once all files were clean and reflections were submitted, the Process Lead added the `lint` job to `main.yml`, which passed on its first run.
+
+#### ICE 9: The "Front Door" (User Registration & Login)
+* **Date:** 2025-11-03
+* **Team Members Present:** `@al47`, `@jonlongf`, `@liansia`, `@tyrimedio`
+* **Roles:**
+    * Repo Admin: `@liansia`
+    * Process Lead: `@jonlongf`
+    * Dev Crew: `@al47`, `@tyrimedio`
+* **Summary of Work:** [1-2 sentence summary, e.g., "Installed flask-wtf, defined the `LoginForm` and `RegistrationForm` in `forms.py`, and implemented the `login` and `register` routes in `routes.py` to handle form validation and user creation."]
+
+We installed flask-wtf to setup and validate a register and login path for the user role, so that a user account can be created and accessed. 
+
+* **Evidence & Reflection:** What is the purpose of `form.validate_on_submit()`? What two things does it check for before returning `True`?
+
+The purpose of `form.validate_on_submit()` is to check whether the data, username and password, being entered into the form is valid. If they are valid it'll return `True` otherwise it'll flash `Invalid username or password`.

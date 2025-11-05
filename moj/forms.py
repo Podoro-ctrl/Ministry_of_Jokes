@@ -36,6 +36,7 @@ class RegistrationForm(FlaskForm):
         if user is not None:
             raise ValidationError('Please use a different email address.')
 
+
 class ChangePasswordForm(FlaskForm):
     """Form for changing the user's password."""
     old_password = PasswordField('Old Password', validators=[DataRequired()])
@@ -44,6 +45,7 @@ class ChangePasswordForm(FlaskForm):
         'Repeat New Password', validators=[DataRequired(), EqualTo('new_password')]
     )
     submit = SubmitField('Change Password')
+
 
 class JokeForm(FlaskForm):
     """Form for submitting a new joke."""

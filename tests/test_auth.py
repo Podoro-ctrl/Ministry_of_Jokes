@@ -63,6 +63,7 @@ def test_login_and_logout_user(client, app):
     assert b'Sign In' in response.data  # Redirected to login
     assert b'Logout' not in response.data  # Logout link is gone
 
+
 def test_change_password(client, app):
     """Test that a logged-in user can change their password."""
 

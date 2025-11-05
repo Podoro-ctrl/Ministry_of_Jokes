@@ -53,6 +53,7 @@ def logout():
     logout_user()
     return redirect(url_for('login'))  # Send them to login page
 
+
 @app.route('/change_password', methods=['GET', 'POST'])
 @login_required
 def change_password():

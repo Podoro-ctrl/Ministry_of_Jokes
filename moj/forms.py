@@ -40,5 +40,5 @@ class ChangePasswordForm(FlaskForm):
     old_password = PasswordField('Old Password', validators=[DataRequired()])
     new_password = PasswordField('New Password', validators=[DataRequired()])
     new_password2 = PasswordField(
-            'Re-enter New Password', validators=[DataRequired(), EqualTo('new_password')])
+        'Re-enter New Password', validators=[DataRequired(), EqualTo('new_password')])
     submit = SubmitField('Change Password')

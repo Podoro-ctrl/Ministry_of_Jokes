@@ -85,3 +85,20 @@ def register():
         return redirect(url_for('login'))
 
     return render_template('register.html', title='Register', form=form)  # Pass 'form'
+
+@app.route('/profile/<username>')  # <-- This is a dynamic route!
+@login_required
+def profile(username):
+    """
+    Shows a user's profile page, complete with their jokes.
+    """
+    # 1. Query for the user, or return a 404
+    #    This is the "R" in CRUD for the User model.
+    user = User.query.filter_by(username=username).first_or_404()
+
+    # 2. Query for that user's jokes
+    #    This is the "R" in CRUD for the Joke model, filtered!
+    jokes = Joke.query.filter_by(author=user).order_by(Joke.timestamp.desc()).all()
+
+    # 3. Pass the user and their jokes to the template
+    return render_template('profile.html', user=user, jokes=jokes)

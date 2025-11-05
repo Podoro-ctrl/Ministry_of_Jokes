@@ -2,7 +2,7 @@ from moj import app, db
 from flask import render_template, redirect, url_for, request, flash, abort
 from flask_login import login_user, logout_user, current_user, login_required
 from moj.models import User, Joke
-from moj.forms import LoginForm, RegistrationForm
+from moj.forms import LoginForm, RegistrationForm, ChangePasswordForm
 
 
 @app.route('/')
@@ -67,10 +67,11 @@ def register():
 
     return render_template('register.html', title='Register', form=form)  # Pass 'form'
 
+
 @app.route('/change_password', methods=['GET', 'POST'])
-@login_required # 1. They must be logged in...
+@login_required  # 1. They must be logged in...
 def change_password():
-    form = ChangePassword() # Instantiate the form
+    form = ChangePasswordForm()  # Instantiate the form
     if form.validate_on_submit():
         if (current_user.password == form.old_password.data):
             current_user.set_password(form.password.data)

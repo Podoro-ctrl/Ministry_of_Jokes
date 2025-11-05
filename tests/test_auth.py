@@ -87,7 +87,7 @@ def test_change_password(client, app):
     }, follow_redirects=True)
 
     assert response.status_code == 200
-    
+
     # --- Test Change Password Incorrect Old Password ---
     response = client.post('/change_password', data={
         'username': 'testuser',
@@ -107,5 +107,3 @@ def test_change_password(client, app):
     }, follow_redirects=True)
 
     assert response.status_code == 200
-
-

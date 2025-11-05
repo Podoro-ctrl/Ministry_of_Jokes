@@ -103,3 +103,18 @@ We installed flask-wtf to setup and validate a register and login path for the u
 * **Evidence & Reflection:** What is the purpose of `form.validate_on_submit()`? What two things does it check for before returning `True`?
 
 The purpose of `form.validate_on_submit()` is to check whether the data, username and password, being entered into the form is valid. If they are valid it'll return `True` otherwise it'll flash `Invalid username or password`.
+
+#### ICE 10: The "Profile Page" (A Filtered Read)
+* **Date:** 2025-11-05
+* **Team Members Present:** `@al47`, `@jonlongf` (remote), '@liansia', '@tyrimedio'
+* **Roles:**
+    * Repo Admin: `@liansia`
+    * Process Lead: `@jonlongf`
+    * Dev Crew: `@al47`, '@tyrimedio'
+* **Summary of Work:** [1-2 sentence summary, e.g., "Created a new dynamic route `/profile/<username>`, built the `profile.html` template to render a user's jokes, and updated the navigation and index page to link to it."]
+
+We added a feature '/profile/<username>' to show a user's profile page with their jokes. We implemented the logic, created the 'profile.html' template for front-end, and added the links necessary to make usernames clickable and allow the logged-in user to view their own profile.
+
+* **Evidence & Reflection:** Look at the `profile` route. What does the `.first_or_404()` method do? Why is this a better choice than `.first()`?
+
+'.first_or_404()' filters all users with the same username as the current user, which should bring up the current user's profile. '.first()' would pull up the first user listed in the database with that username, but if nothing matches, it would return None or throw an error that would cause issues later since the return of that function is being assigned to the user variable. Using .first_or_404() helps prevent that situation by immediately diagnosing that something is working unexpectedly.

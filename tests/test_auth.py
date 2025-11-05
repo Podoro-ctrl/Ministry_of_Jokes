@@ -118,4 +118,3 @@ def test_change_password(client, app):
         follow_redirects=True,
     )
     assert b"Home" in response.data or b"Your Jokes" in response.data
-

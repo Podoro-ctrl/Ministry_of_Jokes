@@ -19,25 +19,15 @@ jobs:
           python-version: "3.10"
 
       - name: Install dependencies
-        shell: bash
         run: |
           python -m venv venv
-          if [ "$RUNNER_OS" == "Windows" ]; then
-            source venv/Scripts/activate
-          else
-            source venv/bin/activate
-          fi
+          source venv/bin/activate
           python -m pip install -r requirements.txt
           python -m pip install pytest pytest-flask
 
       - name: Run tests with pytest
-        shell: bash
         run: |
-          if [ "$RUNNER_OS" == "Windows" ]; then
-            source venv/Scripts/activate
-          else
-            source venv/bin/activate
-          fi
+          source venv/bin/activate
           export FLASK_APP=moj
           export PYTHONPATH="${PYTHONPATH}:$(pwd)"
           pytest
@@ -55,23 +45,13 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        shell: bash
         run: |         
           python -m venv venv
-          if [ "$RUNNER_OS" == "Windows" ]; then
-            source venv/Scripts/activate
-          else
-            source venv/bin/activate
-          fi
+          source venv/bin/activate
           pip install -r requirements.txt
          
       - name: Run flake8
-        shell: bash
         run: |
-          if [ "$RUNNER_OS" == "Windows" ]; then
-            source venv/Scripts/activate
-          else
-            source venv/bin/activate
-          fi
+          source venv/bin/activate
           # Stop the build if there are Python style errors
           flake8 . --count --show-source --statistics

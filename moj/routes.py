@@ -86,6 +86,7 @@ def register():
 
     return render_template('register.html', title='Register', form=form)  # Pass 'form'
 
+
 @app.route('/profile/<username>')  # <-- This is a dynamic route!
 @login_required
 def profile(username):

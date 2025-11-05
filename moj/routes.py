@@ -2,7 +2,7 @@ from moj import app, db
 from flask import render_template, redirect, url_for, request, flash, abort
 from flask_login import login_user, logout_user, current_user, login_required
 from moj.models import User, Joke
-from moj.forms import LoginForm, RegistrationForm, JokeForm
+from moj.forms import LoginForm, RegistrationForm, JokeForm, ChangePasswordForm
 
 
 @app.route('/')
@@ -52,6 +52,22 @@ def login():
 def logout():
     logout_user()
     return redirect(url_for('login'))  # Send them to login page
+
+@app.route('/change_password', methods=['GET', 'POST'])
+@login_required
+def change_password():
+    form = ChangePasswordForm()
+    if form.validate_on_submit():
+        if not current_user.check_password(form.old_password.data):
+            flash('Incorrect old password.')
+            return redirect(url_for('change_password'))
+
+        current_user.set_password(form.new_password.data)
+        db.session.commit()
+        flash('Your password has been changed successfully.')
+        return redirect(url_for('profile', username=current_user.username))
+
+    return render_template('change_password.html', title='Change Password', form=form)
 
 
 @app.route('/staff_lounge')

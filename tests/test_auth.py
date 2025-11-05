@@ -62,3 +62,59 @@ def test_login_and_logout_user(client, app):
     assert response.status_code == 200
     assert b'Sign In' in response.data  # Redirected to login
     assert b'Logout' not in response.data  # Logout link is gone
+
+def test_change_password(client, app):
+    """Test that a logged-in user can change their password."""
+
+    # 1. Register a new user
+    client.post(
+        "/register",
+        data={
+            "username": "testuser",
+            "email": "test@example.com",
+            "password": "oldpassword",
+            "password2": "oldpassword",
+        },
+        follow_redirects=True,
+    )
+
+    # 2. Log in with the old password
+    client.post(
+        "/login",
+        data={"username": "testuser", "password": "oldpassword"},
+        follow_redirects=True,
+    )
+
+    # 3. Change password (correct old password)
+    response = client.post(
+        "/change_password",
+        data={
+            "old_password": "oldpassword",
+            "new_password": "newpassword",
+            "new_password2": "newpassword",
+        },
+        follow_redirects=True,
+    )
+
+    # Assert success message appears
+    assert b"Your password has been changed successfully." in response.data
+
+    # 4. Log out
+    client.get("/logout", follow_redirects=True)
+
+    # 5. Try logging in with old password → should fail
+    response = client.post(
+        "/login",
+        data={"username": "testuser", "password": "oldpassword"},
+        follow_redirects=True,
+    )
+    assert b"Invalid username or password" in response.data
+
+    # 6. Log in with new password → should succeed
+    response = client.post(
+        "/login",
+        data={"username": "testuser", "password": "newpassword"},
+        follow_redirects=True,
+    )
+    assert b"Home" in response.data or b"Your Jokes" in response.data
+

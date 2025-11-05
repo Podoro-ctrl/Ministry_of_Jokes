@@ -6,6 +6,7 @@ from moj.models import User
 from wtforms import TextAreaField
 from wtforms.validators import Length
 
+
 class LoginForm(FlaskForm):
     """Form for user login."""
     username = StringField('Username', validators=[DataRequired()])
@@ -34,6 +35,7 @@ class RegistrationForm(FlaskForm):
         user = User.query.filter_by(email=email.data).first()
         if user is not None:
             raise ValidationError('Please use a different email address.')
+
 
 class JokeForm(FlaskForm):
     """Form for submitting a new joke."""

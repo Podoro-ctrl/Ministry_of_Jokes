@@ -85,3 +85,4 @@ def register():
         return redirect(url_for('login'))
 
     return render_template('register.html', title='Register', form=form)  # Pass 'form'
+    

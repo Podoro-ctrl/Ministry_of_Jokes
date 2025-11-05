@@ -7,9 +7,28 @@ from moj.forms import LoginForm, RegistrationForm
 
 @app.route('/')
 @app.route('/index')
-@login_required  # Now the index requires you to be logged in!
+@login_required
 def index():
-    return render_template('index.html', title='Home')
+    """Renders the main index.html page with a feed of jokes."""
+    # 1. Query the database
+    jokes_list = Joke.query.order_by(Joke.timestamp.desc()).all()
+
+    # 2. Pass the list to the template
+    return render_template('index.html', title='Home', jokes=jokes_list)
+
+
+@app.route('/submit_joke', methods=['GET', 'POST'])
+@login_required
+def submit_joke():
+    form = JokeForm()
+    if form.validate_on_submit():
+        joke = Joke(body=form.body.data, author=current_user)
+        db.session.add(joke)
+        db.session.commit()
+        flash('Your joke has been submitted!')
+        return redirect(url_for('index'))
+
+    return render_template('submit_joke.html', title='Submit Joke', form=form)
 
 
 @app.route('/login', methods=['GET', 'POST'])

@@ -10,7 +10,12 @@
   {% if current_user.role == 'admin' %}
   <a href="{{ url_for('admin_panel') }}">Admin</a>
   {% endif %}
-  
+
+  <a href="{{ url_for('staff_lounge') }}">Staff Lounge</a>
+  <a href="{{ url_for('profile', username=current_user.username) }}">My
+    Profile</a>
+  {% if current_user.role == 'admin' %}
+
   <a href="{{ url_for('logout') }}">Logout</a>
   <span>(Logged in as: {{ current_user.username }})</span>
   {% endif %}

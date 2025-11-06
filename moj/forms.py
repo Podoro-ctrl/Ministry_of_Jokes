@@ -3,6 +3,8 @@ from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, BooleanField, SubmitField
 from wtforms.validators import DataRequired, ValidationError, Email, EqualTo
 from moj.models import User
+from wtforms import TextAreaField
+from wtforms.validators import Length
 
 
 class LoginForm(FlaskForm):
@@ -33,3 +35,20 @@ class RegistrationForm(FlaskForm):
         user = User.query.filter_by(email=email.data).first()
         if user is not None:
             raise ValidationError('Please use a different email address.')
+
+
+class ChangePasswordForm(FlaskForm):
+    """Form for changing the user's password."""
+    old_password = PasswordField('Old Password', validators=[DataRequired()])
+    new_password = PasswordField('New Password', validators=[DataRequired()])
+    new_password2 = PasswordField(
+        'Repeat New Password', validators=[DataRequired(), EqualTo('new_password')]
+    )
+    submit = SubmitField('Change Password')
+
+
+class JokeForm(FlaskForm):
+    """Form for submitting a new joke."""
+    body = TextAreaField('Joke Body', validators=[
+        DataRequired(), Length(min=1, max=280)])
+    submit = SubmitField('Submit Joke')

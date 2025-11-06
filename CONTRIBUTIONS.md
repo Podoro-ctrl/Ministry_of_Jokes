@@ -103,3 +103,17 @@ We installed flask-wtf to setup and validate a register and login path for the u
 * **Evidence & Reflection:** What is the purpose of `form.validate_on_submit()`? What two things does it check for before returning `True`?
 
 The purpose of `form.validate_on_submit()` is to check whether the data, username and password, being entered into the form is valid. If they are valid it'll return `True` otherwise it'll flash `Invalid username or password`.
+
+#### HW 4: Change Password Feature (Team Best)
+* **Date:** 2025-11-05
+* **Team Members Present:**  `@al47`, `@jonlongf`, `@liansia`, `@tyrimedio`
+
+* **Individual PRs (Required for individual credit):**
+    * `@al47`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/22
+    * `@jonlongf`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/19
+    * `@liansia`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/23
+    * `@tyrimedio`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/24
+
+* **"Team Best" Selection:**
+    * **Chosen PR:** https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/22
+    * **Justification:** It sucessfully passed all the test while also including code for another assignment/ice we were supposed to do, so we thought it would be the cleanest merge.

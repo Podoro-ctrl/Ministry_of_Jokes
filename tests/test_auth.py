@@ -62,3 +62,43 @@ def test_login_and_logout_user(client, app):
     assert response.status_code == 200
     assert b'Sign In' in response.data  # Redirected to login
     assert b'Logout' not in response.data  # Logout link is gone
+
+
+def test_change_password(client, app):
+    """
+    GIVEN a logged-in user
+    WHEN they submit the change password form with the correct current password
+    THEN their password is updated, a success message is flashed, and they are redirected.
+    """
+    # --- Create a test user in the database ---
+    with app.app_context():
+        user = User(username='changepw', email='changepw@example.com')
+        user.set_password('oldpw123')
+        db.session.add(user)
+        db.session.commit()
+
+    # --- Log in the user ---
+    response = client.post('/login', data={
+        'username': 'changepw',
+        'password': 'oldpw123'
+    }, follow_redirects=True)
+    assert response.status_code == 200
+    assert b'Logout' in response.data  # we are logged in
+
+    # --- Post to change_password with correct current password ---
+    response = client.post('/change_password', data={
+        'old_password': 'oldpw123',
+        'new_password': 'newpw456',
+        'new_password2': 'newpw456',
+    }, follow_redirects=True)
+
+    # Should redirect back to index with success flash
+    assert response.status_code == 200
+    assert b'Your password has been updated.' in response.data
+
+    # --- Verify the password actually changed in the database ---
+    with app.app_context():
+        user = User.query.filter_by(username='changepw').first()
+        assert user is not None
+        assert user.check_password('newpw456')
+        assert not user.check_password('oldpw123')

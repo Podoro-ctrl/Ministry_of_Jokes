@@ -118,3 +118,17 @@ We added a feature '/profile/<username>' to show a user's profile page with thei
 * **Evidence & Reflection:** Look at the `profile` route. What does the `.first_or_404()` method do? Why is this a better choice than `.first()`?
 
 '.first_or_404()' filters all users with the same username as the current user, which should bring up the current user's profile. '.first()' would pull up the first user listed in the database with that username, but if nothing matches, it would return None or throw an error that would cause issues later since the return of that function is being assigned to the user variable. Using .first_or_404() helps prevent that situation by immediately diagnosing that something is working unexpectedly.
+  
+#### HW 4: Change Password Feature (Team Best)
+* **Date:** 2025-11-05
+* **Team Members Present:**  `@al47`, `@jonlongf`, `@liansia`, `@tyrimedio`
+
+* **Individual PRs (Required for individual credit):**
+    * `@al47`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/22
+    * `@jonlongf`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/19
+    * `@liansia`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/23
+    * `@tyrimedio`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/24
+
+* **"Team Best" Selection:**
+    * **Chosen PR:** https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/22
+    * **Justification:** It sucessfully passed all the test while also including code for another assignment/ice we were supposed to do, so we thought it would be the cleanest merge.

@@ -37,6 +37,16 @@ class RegistrationForm(FlaskForm):
             raise ValidationError('Please use a different email address.')
 
 
+class ChangePasswordForm(FlaskForm):
+    """Form for changing the user's password."""
+    old_password = PasswordField('Old Password', validators=[DataRequired()])
+    new_password = PasswordField('New Password', validators=[DataRequired()])
+    new_password2 = PasswordField(
+        'Repeat New Password', validators=[DataRequired(), EqualTo('new_password')]
+    )
+    submit = SubmitField('Change Password')
+
+
 class JokeForm(FlaskForm):
     """Form for submitting a new joke."""
     body = TextAreaField('Joke Body', validators=[

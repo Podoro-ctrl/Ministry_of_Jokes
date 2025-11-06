@@ -2,7 +2,7 @@ from moj import app, db
 from flask import render_template, redirect, url_for, request, flash, abort
 from flask_login import login_user, logout_user, current_user, login_required
 from moj.models import User, Joke
-from moj.forms import LoginForm, RegistrationForm
+from moj.forms import LoginForm, RegistrationForm, ChangePasswordForm
 
 
 @app.route('/')
@@ -66,3 +66,22 @@ def register():
         return redirect(url_for('login'))
 
     return render_template('register.html', title='Register', form=form)  # Pass 'form'
+
+@app.route('/change_password', methods=['GET', 'POST'])
+@login_required
+def change_password():
+    form = ChangePasswordForm()
+    if form.validate_on_submit():
+        # 1) Verify current password
+        if not current_user.check_password(form.old_password.data):
+            flash('Current password is incorrect.', 'error')
+        # 2) Optional sanity check: prevent reusing the same password
+        elif form.old_password.data == form.new_password.data:
+            flash('New password must be different from the current password.', 'warning')
+        else:
+            # 3) Set and persist the new password
+            current_user.set_password(form.new_password.data)
+            db.session.commit()
+            flash('Your password has been updated.', 'success')
+            return redirect(url_for('index'))
+    return render_template('change_password.html', title='Change Password', form=form)

@@ -120,3 +120,28 @@ def profile(username):
 
     # 3. Pass the user and their jokes to the template
     return render_template('profile.html', user=user, jokes=jokes)
+
+@app.route('/edit_joke/<int:joke_id>', methods=['GET', 'POST'])
+@login_required
+def edit_joke(joke_id):
+    """Edit an existing joke."""
+    joke = Joke.query.get_or_404(joke_id)
+
+    # Authorization
+    if joke.author != current_user:
+        abort(403)
+
+    form = JokeForm()
+
+    if form.validate_on_submit():
+        # Update and save
+        joke.body = form.body.data.strip()
+        db.session.commit()
+        flash('Your joke has been updated!', 'success')
+        return redirect(url_for('profile', username=current_user.username))
+
+    elif request.method == 'GET':
+        # Pre-populate on initial load
+        form.body.data = joke.body
+
+    return render_template('edit_joke.html', title='Edit Joke', form=form, joke=joke)

@@ -73,7 +73,6 @@ def test_cannot_edit_others_joke(client, app):
         user_b = User(username="ben", email="ben@example.com")
         db.session.add_all([user_a, user_b])
         db.session.commit()
-        user_a_id = user_a.id  # capture before leaving the session
         user_b_id = user_b.id  # capture before leaving the session
 
         joke = Joke(body="anna's joke", author=user_a)
@@ -97,3 +96,4 @@ def test_cannot_edit_others_joke(client, app):
         unchanged = Joke.query.get(joke_id)
         assert unchanged is not None
         assert unchanged.body == "anna's joke"
+        

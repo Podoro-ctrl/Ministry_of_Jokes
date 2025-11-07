@@ -122,7 +122,7 @@ def test_cannot_edit_others_jokes(client, app):
         assert joke is not None
         joke_id = joke.id
 
-    client.post{
+    client.post(
         "/logout",
         follow_redirects=True,
     )

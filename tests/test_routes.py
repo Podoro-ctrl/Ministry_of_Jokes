@@ -142,7 +142,7 @@ def test_cannot_edit_others_jokes(client, app):
 
     resp = client.post(
         f"/edit_joke/{joke_id}",
-        data={"body": updated},
+        data={"body": updated_joke},
         follow_redirects=False,
     )
 

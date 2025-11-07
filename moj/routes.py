@@ -124,7 +124,7 @@ def profile(username):
 
 @app.route('/edit_joke/<int:joke_id>', methods=['GET', 'POST'])
 @login_required
-def edit_joke():
+def edit_joke(joke_id):
     """
     Allows the user to edit their posted joke.
     """

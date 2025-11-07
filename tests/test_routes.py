@@ -125,7 +125,7 @@ def test_cannot_edit_others_jokes(client, app):
     )
 
     with app.app_context():
-        from moj.models import User, Joke
+        from moj.models import User, Joke, db
         user_a = User.query.filter_by(username="user_a").first()
         assert user_a is not None
         joke = (
@@ -165,7 +165,7 @@ def test_cannot_edit_others_jokes(client, app):
 
     assert resp.status_code == 403
     with app.app_context():
-        from moj.models import Joke
-        fresh = Joke.query.get(joke_id)
-        assert fresh is not None
-        assert fresh.body == original_joke
+        from moj.models import Joke, db
+        reloaded = db.session.get(Joke, joke_id)
+        assert reloaded is not None
+        assert reloaded.body == original_joke

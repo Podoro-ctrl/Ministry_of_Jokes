@@ -96,4 +96,3 @@ def test_cannot_edit_others_joke(client, app):
         unchanged = Joke.query.get(joke_id)
         assert unchanged is not None
         assert unchanged.body == "anna's joke"
-        

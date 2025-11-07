@@ -125,7 +125,7 @@ def test_cannot_edit_others_jokes(client, app):
     )
 
     with app.app_context():
-        from moj.models import User, Joke, db
+        from moj.models import User, Joke
         user_a = User.query.filter_by(username="user_a").first()
         assert user_a is not None
         joke = (
@@ -157,7 +157,7 @@ def test_cannot_edit_others_jokes(client, app):
     resp = client.post(
         f"/edit_joke/{joke_id}",
         data={"body": updated_joke},
-        follow_redirects=False,
+        follow_redirects=True,
     )
 
     # Check that the response status code is 403 (Forbidden)
@@ -165,7 +165,7 @@ def test_cannot_edit_others_jokes(client, app):
 
     assert resp.status_code == 403
     with app.app_context():
-        from moj.models import Joke, db
+        from moj.models import Joke
         reloaded = db.session.get(Joke, joke_id)
         assert reloaded is not None
         assert reloaded.body == original_joke

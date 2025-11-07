@@ -148,7 +148,7 @@ def test_cannot_edit_others_jokes(client, app):
         follow_redirects=False,
     )
 
-    # Check that the response status code is 403 (Forbidden) 
+    # Check that the response status code is 403 (Forbidden)
     # and that the joke's body was not changed.
 
     assert resp.status_code == 403

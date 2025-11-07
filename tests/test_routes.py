@@ -104,7 +104,7 @@ def test_cannot_edit_others_jokes(client, app):
         "'If you're at the store, buy some milk.' He never comes back."
     )
 
-    client.post{
+    client.post(
         "/submit_joke",
         data={"body": joke},
         follow_redirects=True,

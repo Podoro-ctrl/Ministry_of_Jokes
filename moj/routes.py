@@ -129,7 +129,8 @@ def edit_joke(joke_id):
     Allows the user to edit their posted joke.
     """
     joke = Joke.query.get_or_404(joke_id)
-    if joke.author != current_user:
+    current_id = int(current_id)
+    if joke.author_id != current_id:
         abort(403)
 
     form = JokeForm()

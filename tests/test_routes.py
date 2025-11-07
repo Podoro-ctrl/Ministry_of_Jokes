@@ -101,14 +101,14 @@ def test_cannot_edit_others_jokes(client, app):
     )
 
     # Create a joke by user_a.
-    joke = (
+    original_joke = (
         "A programmer's wife tells him: "
         "'If you're at the store, buy some milk.' He never comes back."
     )
 
     client.post(
         "/submit_joke",
-        data={"body": joke},
+        data={"body": original_joke},
         follow_redirects=True,
     )
 
@@ -156,4 +156,4 @@ def test_cannot_edit_others_jokes(client, app):
         from moj.models import Joke
         fresh = Joke.query.get(joke_id)
         assert fresh is not None
-        assert fresh.body == joke
+        assert fresh.body == original_joke

@@ -137,7 +137,7 @@ def edit_joke(joke_id):
         joke.body = form.body.data
         db.session.commit()
         flash('Your joke has been updated!')
-        redirect(url_for('profile', username=current_user.username))
+        return redirect(url_for('profile', username=current_user.username))
     elif request.method == 'GET':
         form.body.data = joke.body
 

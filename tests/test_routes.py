@@ -1,3 +1,7 @@
+from moj import db
+from moj.models import User, Joke
+
+
 def test_hello_world(client):
     """
     GIVEN a configured test client (from conftest.py)
@@ -10,17 +14,14 @@ def test_hello_world(client):
     assert response.status_code == 302
     assert 'login' in response.location  # Check that it redirects to login
 
-from moj import db
-from moj.models import User, Joke
 
-
-def _login(client, user):
+def _login(client, user_id):
     """
     Helper to mark a user as logged in without hitting the /login route.
     Works with Flask-Login by setting session keys directly.
     """
     with client.session_transaction() as sess:
-        sess["_user_id"] = str(user.id)
+        sess["_user_id"] = str(user_id)
         sess["_fresh"] = True
 
 
@@ -35,14 +36,15 @@ def test_edit_joke(client, app):
         u = User(username="alice", email="alice@example.com")
         db.session.add(u)
         db.session.commit()
+        user_id = u.id  # capture before leaving the session
 
         j = Joke(body="original text", author=u)
         db.session.add(j)
         db.session.commit()
-        joke_id = j.id
+        joke_id = j.id  # capture before leaving the session
 
     # Log in as the author
-    _login(client, u)
+    _login(client, user_id)
 
     # Submit an update
     resp = client.post(
@@ -71,14 +73,16 @@ def test_cannot_edit_others_joke(client, app):
         user_b = User(username="ben", email="ben@example.com")
         db.session.add_all([user_a, user_b])
         db.session.commit()
+        user_a_id = user_a.id  # capture before leaving the session
+        user_b_id = user_b.id  # capture before leaving the session
 
         joke = Joke(body="anna's joke", author=user_a)
         db.session.add(joke)
         db.session.commit()
-        joke_id = joke.id
+        joke_id = joke.id  # capture before leaving the session
 
     # Log in as user_b (not the author)
-    _login(client, user_b)
+    _login(client, user_b_id)
 
     # Attempt to edit anna's joke
     resp = client.post(

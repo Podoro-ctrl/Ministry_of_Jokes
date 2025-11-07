@@ -10,6 +10,7 @@ def test_hello_world(client):
     assert response.status_code == 302
     assert 'login' in response.location  # Check that it redirects to login
 
+
 def test_edit_joke(client, app):
     # Create a user and log them in.
     client.post(
@@ -31,7 +32,7 @@ def test_edit_joke(client, app):
 
     # Create a joke.
     joke = (
-        "There are 2 types of people in the world: " 
+        "There are 2 types of people in the world: "
         "those who understand binary, and those who don't."
     )
 
@@ -40,7 +41,7 @@ def test_edit_joke(client, app):
         data={"body": joke},
         follow_redirects=True,
     )
-    
+
     with app.app_context():
         from moj.models import User, Joke
 
@@ -51,8 +52,8 @@ def test_edit_joke(client, app):
 
     # Post new data to the /edit_joke/<joke_id> route.
     updated_joke = (
-            "There are 10 types of people in the world: "
-            "those who understand binary, and those who don't."
+        "There are 10 types of people in the world: "
+        "those who understand binary, and those who don't."
     )
 
     resp = client.post(
@@ -66,10 +67,11 @@ def test_edit_joke(client, app):
     # Check that the joke's body has been changed in the database.
     with app.app_context():
         joke = Joke.query.get(joke_id)
-        assert joke.body == updated
+        assert joke.body == updated_joke
+
 
 def test_cannot_edit_others_jokes(client, app):
-    # Create two new users. 
+    # Create two new users.
     client.post(
         "/register",
         data={
@@ -146,10 +148,12 @@ def test_cannot_edit_others_jokes(client, app):
         follow_redirects=False,
     )
 
-    # Check that the response status code is 403 (Forbidden) and that the joke's body was not changed.
+    # Check that the response status code is 403 (Forbidden) 
+    # and that the joke's body was not changed.
+
     assert resp.status_code == 403
     with app.app_context():
         from moj.models import Joke
         fresh = Joke.query.get(joke_id)
         assert fresh is not None
-        assert fresh.body == original
+        assert fresh.body == joke

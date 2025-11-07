@@ -121,7 +121,7 @@ def profile(username):
     # 3. Pass the user and their jokes to the template
     return render_template('profile.html', user=user, jokes=jokes)
 
-@app.route('edit_joke/<int:joke_id>', methods=['GET','POST'])
+@app.route('/edit_joke/<int:joke_id>', methods=['GET','POST'])
 @login_required
 def edit_joke():
     """

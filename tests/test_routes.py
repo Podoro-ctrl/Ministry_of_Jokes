@@ -12,6 +12,11 @@ def test_hello_world(client):
 
 
 def test_edit_joke(client, app):
+    """
+    GIVEN a test client
+    WHEN the '/edit_joke' route is requested (GET)
+    THEN check that the joke gets edited upon post
+    """
     # Create a user and log them in.
     client.post(
         "/register",
@@ -31,22 +36,27 @@ def test_edit_joke(client, app):
     )
 
     # Create a joke.
-    joke = (
+    original_joke = (
         "There are 2 types of people in the world: "
         "those who understand binary, and those who don't."
     )
 
     client.post(
         "/submit_joke",
-        data={"body": joke},
+        data={"body": original_joke},
         follow_redirects=True,
     )
 
     with app.app_context():
-        from moj.models import User, Joke
+        from moj.models import User, Joke, db
 
         user = User.query.filter_by(username="testuser").first()
-        joke = Joke.query.filter_by(author=user).order_by(Joke.timestamp.desc()).first()
+        joke = (
+            Joke.query.filter_by(author=user)
+            .order_by(Joke.timestamp.desc()).
+            first()
+        )
+
         assert joke is not None
         joke_id = joke.id
 
@@ -66,8 +76,10 @@ def test_edit_joke(client, app):
 
     # Check that the joke's body has been changed in the database.
     with app.app_context():
-        joke = Joke.query.get(joke_id)
-        assert joke.body == updated_joke
+        from moj.models import Joke, db
+        reloaded = db.session.get(Joke, joke_id)
+        assert reloaded is not None
+        assert reloaded.body == updated_joke
 
 
 def test_cannot_edit_others_jokes(client, app):

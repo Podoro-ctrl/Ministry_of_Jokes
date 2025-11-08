@@ -24,8 +24,16 @@ def test_edit_joke(client, app):
         db.session.commit()
         joke_id = joke.id
 
-    client.post('/login', data={'username': 'edituser', 'password': 'password'}, follow_redirects=True)
-    response = client.post(f'/edit_joke/{joke_id}', data={'body': 'Updated joke'}, follow_redirects=True)
+    client.post(
+        '/login',
+        data={'username': 'edituser', 'password': 'password'},
+        follow_redirects=True
+    )
+    response = client.post(
+        f'/edit_joke/{joke_id}',
+        data={'body': 'Updated joke'},
+        follow_redirects=True
+    )
     assert response.status_code == 200
     with app.app_context():
         joke = Joke.query.get(joke_id)
@@ -47,8 +55,16 @@ def test_cannot_edit_others_joke(client, app):
         db.session.commit()
         joke_id = joke.id
 
-    client.post('/login', data={'username': 'userb', 'password': 'passwordb'}, follow_redirects=True)
-    response = client.post(f'/edit_joke/{joke_id}', data={'body': 'Attempted edit'}, follow_redirects=True)
+    client.post(
+        '/login',
+        data={'username': 'userb', 'password': 'passwordb'},
+        follow_redirects=True
+    )
+    response = client.post(
+        f'/edit_joke/{joke_id}',
+        data={'body': 'Attempted edit'},
+        follow_redirects=True
+    )
     assert response.status_code == 403
     with app.app_context():
         joke = Joke.query.get(joke_id)

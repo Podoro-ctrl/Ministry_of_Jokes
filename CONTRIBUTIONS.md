@@ -132,3 +132,17 @@ We added a feature '/profile/<username>' to show a user's profile page with thei
 * **"Team Best" Selection:**
     * **Chosen PR:** https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/22
     * **Justification:** It sucessfully passed all the test while also including code for another assignment/ice we were supposed to do, so we thought it would be the cleanest merge.
+
+#### HW 5: Edit and Delete Jokes (Team Best)
+* **Date:** 2025-11-07
+* **Team Members Present:** `@al47`, `@jonlongf`, `@liansia`, `@tyrimedio`
+
+* **Individual PRs (Required for individual credit):**
+    * `@al47`: 
+    * `@jonlongf`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/28
+    * `@liansia`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/29
+    * `@tyrimedio`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/27
+
+* **"Team Best" Selection:**
+    * **Chosen PR:** https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/27
+    * **Justification:** We chose Ty's because the code functioned well, passed all tests, and looks clean, while also doing the extra credit.

@@ -106,75 +106,73 @@ def test_cannot_edit_others_jokes(client, app):
         follow_redirects=True,
     )
 
-    client.post(
-        "/login",
-        data={"username": "user_a", "password": "useraisthebest"},
-        follow_redirects=True,
-    )
-
-    # Create a joke by user_a.
-    original_joke = (
-        "A programmer's wife tells him: "
-        "'If you're at the store, buy some milk.' He never comes back."
-    )
-
-    client.post(
-        "/submit_joke",
-        data={"body": original_joke},
-        follow_redirects=True,
-    )
-
-    with app.app_context():
-        from moj.models import User, Joke
-        user_a = User.query.filter_by(username="user_a").first()
-        assert user_a is not None
-        joke = (
-            Joke.query.filter_by(author=user_a)
-            .order_by(Joke.timestamp.desc())
-            .first()
+    with client:
+        client.post(
+            "/login",
+            data={"username": "user_a", "password": "useraisthebest"},
+            follow_redirects=True,
         )
-        assert joke is not None
-        joke_id = joke.id
 
-    client.post(
-        "/logout",
-        follow_redirects=True,
-    )
+        # Create a joke by user_a.
+        original_joke = (
+            "A programmer's wife tells him: "
+            "'If you're at the store, buy some milk.' He never comes back."
+        )
 
-    # Log in as user_b.
-    login_resp = client.post(
-        "/login",
-        data={"username": "user_b", "password": "userbisthebest"},
-        follow_redirects=True,
-    )
+        client.post(
+            "/submit_joke",
+            data={"body": original_joke},
+            follow_redirects=True,
+        )
 
-    if login_resp.status_code == 302:
-        client.get(login_resp.headers["Location"], follow_redirects=True)
+        with app.app_context():
+            from moj.models import User, Joke
+            user_a = User.query.filter_by(username="user_a").first()
+            assert user_a is not None
+            joke = (
+                Joke.query.filter_by(author=user_a)
+                .order_by(Joke.timestamp.desc())
+                .first()
+            )
+            assert joke is not None
+            joke_id = joke.id
 
-    # Try to post to the edit_joke route for user_a's joke as user_b.
-    updated_joke = (
-        "A programmer's wife tells him: "
-        "'While you're at the store, buy some milk.' He never comes back."
-    )
+        client.post(
+            "/logout",
+            follow_redirects=True,
+        )
 
-    resp = client.post(
-        f"/edit_joke/{joke_id}",
-        data={"body": updated_joke},
-        follow_redirects=False,
-    )
+        # Log in as user_b.
+        login_resp = client.post(
+            "/login",
+            data={"username": "user_b", "password": "userbisthebest"},
+            follow_redirects=True,
+        )
 
-    if resp.status_code == 302:
-        target = resp.headers.get("location", "")
-        assert False, f"Got 302 to {target!r} instead of 403. " \
-                      f"If to '/login', session not sticking; " \
-                      f"if to '/profile', auth check in route not firing."
+        if login_resp.status_code == 302:
+            client.get(login_resp.headers["Location"], follow_redirects=True)
 
-    # Check that the response status code is 403 (Forbidden)
-    # and that the joke's body was not changed.
+        with client.session_transaction() as sess:
+            assert "_user_id" in sess and sess["_user_id"], "user_b not logged in"      
+        # Try to post to the edit_joke route for user_a's joke as user_b.
+        updated_joke = (
+            "A programmer's wife tells him: "
+            "'While you're at the store, buy some milk.' He never comes back."
+        )
 
-    assert resp.status_code == 403
-    with app.app_context():
-        from moj.models import Joke, db
-        reloaded = db.session.get(Joke, joke_id)
-        assert reloaded is not None
-        assert reloaded.body == original_joke
+        resp = client.post(
+            f"/edit_joke/{joke_id}",
+            data={"body": updated_joke},
+            follow_redirects=False,
+        )
+
+        # Check that the response status code is 403 (Forbidden)
+        # and that the joke's body was not changed.
+
+        assert resp.status_code == 403
+        
+        with app.app_context():
+            from moj.models import Joke, db
+            reloaded = db.session.get(Joke, joke_id)
+            assert reloaded is not None
+            assert reloaded.body == original_joke

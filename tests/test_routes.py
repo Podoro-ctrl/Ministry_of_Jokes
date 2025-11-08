@@ -1,3 +1,5 @@
+from moj.models import User, Joke
+from moj import db
 def test_hello_world(client):
     """
     GIVEN a configured test client (from conftest.py)
@@ -17,8 +19,6 @@ def test_edit_joke(client, app):
     WHEN they POST updated text to /edit_joke/<joke_id>
     THEN the joke body should be updated in the database
     """
-    from moj.models import User, Joke
-    from moj import db
 
     # 1. Create and log in a user
     with app.app_context():
@@ -54,8 +54,6 @@ def test_cannot_edit_others_joke(client, app):
     WHEN user_b tries to edit a joke owned by user_a
     THEN the response should be 403 and the joke should not change
     """
-    from moj.models import User, Joke
-    from moj import db
 
     with app.app_context():
         # Create both users

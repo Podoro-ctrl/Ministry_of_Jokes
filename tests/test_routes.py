@@ -136,6 +136,7 @@ def test_cannot_edit_others_jokes(client, app):
             )
             assert joke is not None
             joke_id = joke.id
+            user_a_id = user_a.id
 
         client.post(
             "/logout",
@@ -146,14 +147,16 @@ def test_cannot_edit_others_jokes(client, app):
         login_resp = client.post(
             "/login",
             data={"username": "user_b", "password": "userbisthebest"},
-            follow_redirects=True,
+            follow_redirects=False,
         )
 
         if login_resp.status_code == 302:
             client.get(login_resp.headers["Location"], follow_redirects=True)
 
         with client.session_transaction() as sess:
-            assert "_user_id" in sess and sess["_user_id"], "user_b not logged in"      
+            assert "_user_id" in sess and sess["_user_id"], "user_b not logged in"
+            assert str(sess["_user_id"]) != str(user_a_id), "still logged in as user_b"
+
         # Try to post to the edit_joke route for user_a's joke as user_b.
         updated_joke = (
             "A programmer's wife tells him: "

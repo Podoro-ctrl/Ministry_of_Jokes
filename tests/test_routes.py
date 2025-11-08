@@ -164,10 +164,10 @@ def test_cannot_edit_others_jokes(client, app):
     )
 
     if resp.status_code == 302:
-    target = resp.headers.get("location", "")
-    assert False, f"Got 302 to {target!r} instead of 403. " \
-                  f"If to '/login', session not sticking; " \
-                  f"if to '/profile', auth check in route not firing."
+        target = resp.headers.get("location", "")
+        assert False, f"Got 302 to {target!r} instead of 403. " \
+                      f"If to '/login', session not sticking; " \
+                      f"if to '/profile', auth check in route not firing."
 
     # Check that the response status code is 403 (Forbidden)
     # and that the joke's body was not changed.

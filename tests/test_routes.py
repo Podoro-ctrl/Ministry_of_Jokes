@@ -173,7 +173,7 @@ def test_cannot_edit_others_jokes(client, app):
         # and that the joke's body was not changed.
 
         assert resp.status_code == 403
-        
+
         with app.app_context():
             from moj.models import Joke, db
             reloaded = db.session.get(Joke, joke_id)

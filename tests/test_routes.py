@@ -138,7 +138,7 @@ def test_cannot_edit_others_jokes(client, app):
             joke_id = joke.id
             user_a_id = user_a.id
 
-        client.post(
+        client.get(
             "/logout",
             follow_redirects=True,
         )

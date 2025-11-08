@@ -136,7 +136,7 @@ def edit_joke(joke_id):
     form = JokeForm()
 
     if form.validate_on_submit():
-        joke.body = form.body.data
+        joke.body = form.body.data.strip()
         db.session.commit()
         flash('Your joke has been updated!')
         return redirect(url_for('profile', username=current_user.username))

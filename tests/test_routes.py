@@ -48,7 +48,7 @@ def test_edit_joke(client, app):
     )
 
     with app.app_context():
-        from moj.models import User, Joke, db
+        from moj.models import User, Joke
 
         user = User.query.filter_by(username="testuser").first()
         joke = (
@@ -142,11 +142,14 @@ def test_cannot_edit_others_jokes(client, app):
     )
 
     # Log in as user_b.
-    client.post(
+    login_resp = client.post(
         "/login",
         data={"username": "user_b", "password": "userbisthebest"},
         follow_redirects=True,
     )
+
+    if login_resp.status_code == 302:
+        client.get(login_resp.headers["Location", follow_redirects=True)
 
     # Try to post to the edit_joke route for user_a's joke as user_b.
     updated_joke = (
@@ -157,15 +160,21 @@ def test_cannot_edit_others_jokes(client, app):
     resp = client.post(
         f"/edit_joke/{joke_id}",
         data={"body": updated_joke},
-        follow_redirects=True,
+        follow_redirects=False,
     )
+
+    if resp.status_code == 302:
+    target = resp.headers.get("location", "")
+    assert False, f"Got 302 to {target!r} instead of 403. " \
+                  f"If to '/login', session not sticking; " \
+                  f"if to '/profile', auth check in route not firing."
 
     # Check that the response status code is 403 (Forbidden)
     # and that the joke's body was not changed.
 
     assert resp.status_code == 403
     with app.app_context():
-        from moj.models import Joke
+        from moj.models import Joke, db
         reloaded = db.session.get(Joke, joke_id)
         assert reloaded is not None
         assert reloaded.body == original_joke

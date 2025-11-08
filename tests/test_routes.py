@@ -1,5 +1,7 @@
 from moj.models import User, Joke
 from moj import db
+
+
 def test_hello_world(client):
     """
     GIVEN a configured test client (from conftest.py)

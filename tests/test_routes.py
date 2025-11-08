@@ -149,7 +149,7 @@ def test_cannot_edit_others_jokes(client, app):
     )
 
     if login_resp.status_code == 302:
-        client.get(login_resp.headers["Location", follow_redirects=True)
+        client.get(login_resp.headers["Location"], follow_redirects=True)
 
     # Try to post to the edit_joke route for user_a's joke as user_b.
     updated_joke = (

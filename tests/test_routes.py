@@ -96,3 +96,67 @@ def test_cannot_edit_others_joke(client, app):
         unchanged = Joke.query.get(joke_id)
         assert unchanged is not None
         assert unchanged.body == "anna's joke"
+
+
+def test_delete_joke(client, app):
+    """
+    GIVEN a logged-in user who authored a joke
+    WHEN they POST to /delete_joke/<joke_id>
+    THEN the joke is removed from the database
+    """
+    with app.app_context():
+        # Create user and joke
+        u = User(username="carl", email="carl@example.com")
+        db.session.add(u)
+        db.session.commit()
+        user_id = u.id  # capture before leaving the session
+
+        j = Joke(body="to be deleted", author=u)
+        db.session.add(j)
+        db.session.commit()
+        joke_id = j.id  # capture before leaving the session
+
+    # Log in as the author
+    _login(client, user_id)
+
+    # Delete via POST
+    resp = client.post(f"/delete_joke/{joke_id}", follow_redirects=True)
+    # With follow_redirects=True we expect 200 after redirect to profile
+    assert resp.status_code in (200, 302)
+
+    # Verify removal
+    with app.app_context():
+        gone = Joke.query.get(joke_id)
+        assert gone is None
+
+
+def test_cannot_delete_others_joke(client, app):
+    """
+    GIVEN two users and a joke authored by user_a
+    WHEN user_b attempts to POST to /delete_joke/<joke_id>
+    THEN the response is 403 and the joke remains in the database
+    """
+    with app.app_context():
+        user_a = User(username="dana", email="dana@example.com")
+        user_b = User(username="erin", email="erin@example.com")
+        db.session.add_all([user_a, user_b])
+        db.session.commit()
+        user_b_id = user_b.id  # capture before leaving the session
+
+        j = Joke(body="do not delete", author=user_a)
+        db.session.add(j)
+        db.session.commit()
+        joke_id = j.id  # capture before leaving the session
+
+    # Log in as user_b (not the author)
+    _login(client, user_b_id)
+
+    # Attempt delete
+    resp = client.post(f"/delete_joke/{joke_id}", follow_redirects=False)
+    assert resp.status_code == 403
+
+    # Ensure it still exists
+    with app.app_context():
+        still_there = Joke.query.get(joke_id)
+        assert still_there is not None
+        assert still_there.body == "do not delete"

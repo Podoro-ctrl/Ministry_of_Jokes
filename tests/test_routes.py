@@ -34,10 +34,12 @@ def test_edit_joke(client, app):
         joke_id = joke.id
 
     # Log in the user
-    client.post('/login', data={'username': 'testuser', 'password': 'password'}, follow_redirects=True)
+    client.post(
+        '/login', data={'username': 'testuser', 'password': 'password'}, follow_redirects=True)
 
     # 2. Update the joke via POST
-    response = client.post(f'/edit_joke/{joke_id}', data={'body': 'Updated Joke'}, follow_redirects=True)
+    response = client.post(
+        f'/edit_joke/{joke_id}', data={'body': 'Updated Joke'}, follow_redirects=True)
     assert response.status_code == 200
 
     # 3. Check that the joke body was updated in the database
@@ -71,10 +73,12 @@ def test_cannot_edit_others_joke(client, app):
         joke_id = joke.id
 
     # Log in as user_b
-    client.post('/login', data={'username': 'user_b', 'password': 'password'}, follow_redirects=True)
+    client.post(
+        '/login', data={'username': 'user_b', 'password': 'password'}, follow_redirects=True)
 
     # Try to edit user_a's joke
-    response = client.post(f'/edit_joke/{joke_id}', data={'body': 'User B Tries Edit'}, follow_redirects=True)
+    response = client.post(
+        f'/edit_joke/{joke_id}', data={'body': 'User B Tries Edit'}, follow_redirects=True)
     assert response.status_code == 403  # Forbidden
 
     # Check the joke is unchanged

@@ -31,6 +31,35 @@ def submit_joke():
     return render_template('submit_joke.html', title='Submit Joke', form=form)
 
 
+@app.route('/edit_joke/<int:joke_id>', methods=['GET', 'POST'])
+@login_required
+def edit_joke(joke_id):
+    """Allows the logged-in user to edit one of their own jokes."""
+    # 1. Find the joke
+    joke = Joke.query.get_or_404(joke_id)
+
+    # 2. Authorization check: only the author can edit
+    if joke.author != current_user:
+        abort(403)
+
+    # 3. Reuse the JokeForm
+    form = JokeForm()
+
+    # 4. Handle POST (update)
+    if form.validate_on_submit():
+        joke.body = form.body.data
+        db.session.commit()
+        flash('Your joke has been updated!')
+        return redirect(url_for('profile', username=current_user.username))
+
+    # 5. Handle GET (pre-populate)
+    elif request.method == 'GET':
+        form.body.data = joke.body
+
+    # 6. Render the edit page
+    return render_template('edit_joke.html', title='Edit Joke', form=form)
+
+
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if current_user.is_authenticated:

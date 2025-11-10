@@ -87,10 +87,10 @@ def admin_panel():
     users = User.query.order_by(User.username).all()
     jokes = Joke.query.order_by(Joke.timestamp.desc()).all()
 
-    return render_template('admin_panel.html', 
-                            title="Admin Panel", 
-                            users=users, 
-                            jokes=jokes)
+    return render_template('admin_panel.html',
+                           title="Admin Panel",
+                           users=users,
+                           jokes=jokes)
 
 
 @app.route('/register', methods=['GET', 'POST'])
@@ -178,7 +178,7 @@ def admin_edit_joke(joke_id):
         abort(403)
 
     joke = Joke.query.get_or_404(joke_id)
-    form = AdminJokeForm() # <-- Use the new admin form
+    form = AdminJokeForm()  # <-- Use the new admin form
 
     if form.validate_on_submit():
         # 2. Perform the action
@@ -195,5 +195,5 @@ def admin_edit_joke(joke_id):
     elif request.method == 'GET':
         form.body.data = joke.body
 
-    return render_template('admin_edit_joke.html', 
-                            title='Admin Edit Joke', form=form, joke=joke)
+    return render_template('admin_edit_joke.html',
+                           title='Admin Edit Joke', form=form, joke=joke)

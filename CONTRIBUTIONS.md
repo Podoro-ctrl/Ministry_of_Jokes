@@ -138,7 +138,7 @@ We added a feature '/profile/<username>' to show a user's profile page with thei
 * **Team Members Present:** `@al47`, `@jonlongf`, `@liansia`, `@tyrimedio`
 
 * **Individual PRs (Required for individual credit):**
-    * `@al47`: 
+    * `@al47`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/31
     * `@jonlongf`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/28
     * `@liansia`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/29
     * `@tyrimedio`: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/27

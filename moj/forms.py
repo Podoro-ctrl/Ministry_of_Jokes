@@ -62,5 +62,5 @@ class AdminJokeForm(JokeForm):
     # We inherit 'body' and 'submit' from JokeForm
 
     # We just add the new field:
-    justification = TextAreaField('Admin Justification', 
-                                validators=[DataRequired(), Length(min=5, max=256)])
+    justification = TextAreaField('Admin Justification',
+                                  validators=[DataRequired(), Length(min=5, max=256)])

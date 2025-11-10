@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Edit Joke</h1>
+
+  <form action="" method="post" novalidate>
+    {{ form.hidden_tag() }}
+
+    <p>
+      {{ form.body.label }}<br>
+      {{ form.body(rows=4, cols=50) }}
+      {% for error in form.body.errors %}
+        <span style="color: red;">[{{ error }}]</span>
+      {% endfor %}
+    </p>
+
+    <p>
+      {{ form.submit(value="Update") }}
+      <a href="{{ url_for('profile', username=current_user.username) }}" style="margin-left: 8px;">Cancel</a>
+    </p>
+  </form>
+
+  {% if current_user.is_authenticated and joke.author_id == current_user.id %}
+    <hr>
+    <form action="{{ url_for('delete_joke', joke_id=joke.id) }}" method="POST" style="margin-top: 8px;">
+      <input type="submit" value="Delete This Joke" onclick="return confirm('Are you sure?');">
+    </form>
+  {% endif %}
+{% endblock %}

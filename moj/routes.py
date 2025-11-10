@@ -2,7 +2,7 @@ from moj import app, db
 from flask import render_template, redirect, url_for, request, flash, abort
 from flask_login import login_user, logout_user, current_user, login_required
 from moj.models import User, Joke
-from moj.forms import LoginForm, RegistrationForm, JokeForm, ChangePasswordForm
+from moj.forms import LoginForm, RegistrationForm, JokeForm, ChangePasswordForm, AdminJokeForm
 
 
 @app.route('/')
@@ -78,13 +78,19 @@ def staff_lounge():
 
 
 @app.route('/admin_panel')
-@login_required  # 1. They must be logged in...
+@login_required
 def admin_panel():
-    # 2. ...and they MUST be an admin! (AuthZ)
     if current_user.role != 'admin':
-        abort(403)  # "Forbidden" error
+        abort(403)
 
-    return f"Welcome to the ADMIN PANEL, {current_user.username}."
+    # Get data for the dashboard
+    users = User.query.order_by(User.username).all()
+    jokes = Joke.query.order_by(Joke.timestamp.desc()).all()
+
+    return render_template('admin_panel.html', 
+                            title="Admin Panel", 
+                            users=users, 
+                            jokes=jokes)
 
 
 @app.route('/register', methods=['GET', 'POST'])
@@ -162,3 +168,32 @@ def delete_joke(joke_id):
     db.session.commit()
     flash('Joke deleted.', 'success')
     return redirect(url_for('profile', username=current_user.username))
+
+
+@app.route('/admin/edit_joke/<int:joke_id>', methods=['GET', 'POST'])
+@login_required
+def admin_edit_joke(joke_id):
+    # 1. RBAC Check
+    if current_user.role != 'admin':
+        abort(403)
+
+    joke = Joke.query.get_or_404(joke_id)
+    form = AdminJokeForm() # <-- Use the new admin form
+
+    if form.validate_on_submit():
+        # 2. Perform the action
+        joke.body = form.body.data
+        db.session.commit()
+
+        # 3. TODO (Lec 10): Log the action
+        # We have the justification: form.justification.data
+        # We will save this to an audit log in a future lecture.
+
+        flash('Admin edit successful.')
+        return redirect(url_for('admin_panel'))
+
+    elif request.method == 'GET':
+        form.body.data = joke.body
+
+    return render_template('admin_edit_joke.html', 
+                            title='Admin Edit Joke', form=form, joke=joke)

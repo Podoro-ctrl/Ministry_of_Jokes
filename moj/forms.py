@@ -68,7 +68,7 @@ class AdminJokeForm(JokeForm):
 class AdminUserForm(FlaskForm):
     """Form for submitting a new admin joke."""
     user = TextAreaField('User', validators=[DataRequired()])
-    role = TextAreaField('Role', validators=[DataRequired()]
+    role = TextAreaField('Role', validators=[DataRequired()])
     justification = TextAreaField(
         'Admin Justification', validators=[DataRequired(), Length(min=5, max=255))
     submit = SubmitField('Update User Role')

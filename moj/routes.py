@@ -199,7 +199,7 @@ def admin_edit_joke(joke_id):
                            title='Admin Edit Joke', form=form, joke=joke)
 
 
-@app.route('/admin/edit_user/<int:user_id>', methods=['GET', 'POST']
+@app.route('/admin/edit_user/<int:user_id>', methods=['GET', 'POST'])
 @login_required
 def admin_edit_user(user_id):
     # 1. RBAC Check

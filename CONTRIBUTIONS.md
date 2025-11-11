@@ -146,3 +146,15 @@ We added a feature '/profile/<username>' to show a user's profile page with thei
 * **"Team Best" Selection:**
     * **Chosen PR:** https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/27
     * **Justification:** We chose Ty's because the code functioned well, passed all tests, and looks clean, while also doing the extra credit.
+
+
+    #### ICE 11: "Admin Powers & Inheritance"
+* **Date:** 2025-11-10
+* **Team Members Present:** `@al47`, `@jonlongf`, `@liansia`, `@trimedio`
+* **Roles:**
+    * Repo Admin: `@trimedio`
+    * Dev Crew (Backend): `@jonlongf`, `@liansia`
+    * Process Lead: `@al47`
+    * QA Crew: `@jonlongf`
+* **Summary of Work:** Refactored the app to load configuration variables from a .env file, added a flask init-admin CLI command to assign admin privileges, and implemented the “Admin-Modify-Joke” feature using AdminJokeForm inheritance and a new admin_panel dashboard.
+* **Evidence & Reflection:** Extending `JokeForm` and `edit_joke.html` makes our code easier to maintain since any updates to the main form or layout automatically apply to the admin version. It saves time and keeps things consistent. The downside is that changes to the parent could accidentally break the child templates if we’re not careful. Adding the `justification` field showed how separating the front-end and back-end lets us add new features without reworking everything else. The trade-off is that it takes more coordination and testing to keep everything working smoothly. Overall, this setup makes the project more flexible and organized but means we need to stay on top of documentation and version control.

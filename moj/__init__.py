@@ -13,4 +13,4 @@ migrate = Migrate(app, db)
 login = LoginManager(app)
 login.login_view = 'login'  # Tell flask-login which route to redirect to
 
-from moj import routes, models
+from moj import routes, models, commands

@@ -197,3 +197,26 @@ def admin_edit_joke(joke_id):
 
     return render_template('admin_edit_joke.html',
                            title='Admin Edit Joke', form=form, joke=joke)
+
+
+@app.route('/admin/edit_user/<int:user_id>', methods=['GET', 'POST']
+@login_required
+def admin_edit_user(user_id):
+    # 1. RBAC Check
+    if current_user.role != 'admin': 
+        abort(403)
+
+    # 2. On GET, query for the user being edited and pre-populate the form.
+    if request.method == 'GET':
+        user = User.query.filter_by(username=username).first_or_404()
+        form.role.data = user.role
+
+    # 3. On POST, update the user information and commit.
+    elif form.validate_on_submit():
+        user.role = form.role.data
+        db.session.commit()
+        flash("User role updated.")
+        return redirect(url_for('admin_panel'))
+
+    return render_template('admin_edit_user.html',
+                            title='Admin Edit User', form=form, joke=joke)

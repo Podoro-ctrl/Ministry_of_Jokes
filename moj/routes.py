@@ -222,4 +222,4 @@ def admin_edit_user(user_id):
         return redirect(url_for('admin_panel'))
 
     return render_template('admin_edit_user.html',
-                        title='Admin Edit User', form=form, user=user)
+                            title='Admin Edit User', form=form, user=user)

@@ -2,7 +2,7 @@ from moj import app, db
 from flask import render_template, redirect, url_for, request, flash, abort
 from flask_login import login_user, logout_user, current_user, login_required
 from moj.models import User, Joke
-from moj.forms import LoginForm, RegistrationForm, JokeForm, ChangePasswordForm, AdminJokeForm
+from moj.forms import LoginForm, RegistrationForm, JokeForm, ChangePasswordForm, AdminJokeForm, AdminUserForm
 
 
 @app.route('/')
@@ -221,4 +221,4 @@ def admin_edit_user(user_id):
         return redirect(url_for('admin_panel'))
 
     return render_template('admin_edit_user.html',
-                title='Admin Edit User', form=form, user=user)
+                    title='Admin Edit User', form=form, user=user)

@@ -6,7 +6,7 @@ def test_admin_can_edit_user_role():
     THEN: The response is a 200 after a successful redirect, the user.role in the 
     database is changed.
     """
-    assert True}
+    assert True
 
 
 def test_user_cannot_edit_user_role():

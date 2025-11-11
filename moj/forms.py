@@ -70,7 +70,7 @@ class AdminUserForm(FlaskForm):
     user = TextAreaField('User', validators=[DataRequired()])
     role = TextAreaField('Role', validators=[DataRequired()])
     justification = TextAreaField(
-        'Admin Justification', validators=[DataRequired(), Length(min=5, max=255))
+        'Admin Justification', validators=[DataRequired(), Length(min=5, max=255)])
     submit = SubmitField('Update User Role')
     
     def validate_username(self, username):

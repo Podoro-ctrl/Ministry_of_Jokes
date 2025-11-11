@@ -203,12 +203,14 @@ def admin_edit_joke(joke_id):
 @login_required
 def admin_edit_user(user_id):
     # 1. RBAC Check
-    if current_user.role != 'admin': 
+    if current_user.role != 'admin':
         abort(403)
+
+    form = AdminEditUserForm()
 
     # 2. On GET, query for the user being edited and pre-populate the form.
     if request.method == 'GET':
-        user = User.query.filter_by(username=username).first_or_404()
+        user = User.query.filter_by(user_id=user_id).first_or_404()
         form.role.data = user.role
 
     # 3. On POST, update the user information and commit.
@@ -219,4 +221,4 @@ def admin_edit_user(user_id):
         return redirect(url_for('admin_panel'))
 
     return render_template('admin_edit_user.html',
-                            title='Admin Edit User', form=form, joke=joke)
+            title='Admin Edit User', form=form, user=user)

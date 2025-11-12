@@ -158,3 +158,15 @@ We added a feature '/profile/<username>' to show a user's profile page with thei
     * QA Crew: `@jonlongf`
 * **Summary of Work:** Refactored the app to load configuration variables from a .env file, added a flask init-admin CLI command to assign admin privileges, and implemented the “Admin-Modify-Joke” feature using AdminJokeForm inheritance and a new admin_panel dashboard.
 * **Evidence & Reflection:** Extending `JokeForm` and `edit_joke.html` makes our code easier to maintain since any updates to the main form or layout automatically apply to the admin version. It saves time and keeps things consistent. The downside is that changes to the parent could accidentally break the child templates if we’re not careful. Adding the `justification` field showed how separating the front-end and back-end lets us add new features without reworking everything else. The trade-off is that it takes more coordination and testing to keep everything working smoothly. Overall, this setup makes the project more flexible and organized but means we need to stay on top of documentation and version control.
+
+
+#### ICE 12: "Joke Ratings" (Many-to-Many)
+* **Date:** 2025-11-12
+* **Team Members Present:** `@al47`, `@jonlongf`, `@liansia`, `@trimedio`
+* **Roles:**
+    * Repo Admin: `@trimedio`
+    * Dev Crew (Backend): `@jonlongf`, `@liansia`
+    * Process Lead: `@al47`
+    * QA Crew: `@jonlongf`
+* **Summary of Work:** We implemented a full-stack “Joke Rating” feature. We added a new Rating model as a many-to-many association between User and Joke, created a RatingForm, built the /rate_joke route with validation to prevent self-ratings or duplicate ratings, added templates for rating display and submission, and wrote unit/functional tests to verify the logic.
+* **Evidence & Reflection:** This was our first time implementing a many-to-many relationship. It showed how join tables can store richer interactions between entities beyond simple ownership or likes. Using this same pattern, we could build features like favorites/bookmarks, comment likes, friendships with status or date accepted, or user achievements with progress tracking.

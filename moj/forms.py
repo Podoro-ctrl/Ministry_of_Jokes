@@ -1,6 +1,6 @@
 # In moj/forms.py
 from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, BooleanField, SubmitField
+from wtforms import StringField, PasswordField, BooleanField, SubmitField, SelectField
 from wtforms.validators import DataRequired, ValidationError, Email, EqualTo
 from moj.models import User
 from wtforms import TextAreaField
@@ -64,3 +64,12 @@ class AdminJokeForm(JokeForm):
     # We just add the new field:
     justification = TextAreaField('Admin Justification',
                                   validators=[DataRequired(), Length(min=5, max=256)])
+
+
+class RatingForm(FlaskForm):
+    # We use 'coerce=int' to make sure the data comes back as a number
+    score = SelectField('Rating (1-5)',
+                        choices=[(1, '1 Star'), (2, '2 Stars'), (3, '3 Stars'),
+                                 (4, '4 Stars'), (5, '5 Stars')],
+                        coerce=int)
+    submit = SubmitField('Submit Rating')

@@ -2,7 +2,8 @@ from moj import app, db
 from flask import render_template, redirect, url_for, request, flash, abort
 from flask_login import login_user, logout_user, current_user, login_required
 from moj.models import User, Joke, Rating
-from moj.forms import LoginForm, RegistrationForm, JokeForm, ChangePasswordForm, AdminJokeForm, RatingForm
+from moj.forms import (LoginForm, RegistrationForm, JokeForm, ChangePasswordForm,
+                       AdminJokeForm, RatingForm)
 
 
 @app.route('/')

@@ -6,7 +6,56 @@ def test_admin_can_edit_user_role():
     THEN: The response is a 200 after a successful redirect, the user.role in the
     database is changed.
     """
-    assert True
+    # 1. Register a new user and an admin
+    client.post(
+        "/register",
+        data={
+            "username": "testuser",
+            "email": "test@example.com",
+            "password": "password",
+            "password2": "password",
+        },
+        follow_redirects=True,
+    )
+
+    client.post(
+        "/register",
+        data={
+            "username": "testadmin",
+            "email": "admin@admin.com",
+            "password": "testadminpassword",
+            "password2": "testadminpassword",
+        },
+        follow_redirects=True,
+    )
+
+    admin = User.query.filter_by(username="testadmin").first()
+    admin.role = admin
+    db.session.commit()
+
+    # 2. Log in with the admin account
+    client.post(
+        "/login",
+        data={"username": "testadmin", "password": "testadminpassword"},
+        follow_redirects=True,
+    )
+
+    # 3. Change the regular user to an admin
+    target = User.query.filter_by(username="testuer").first()
+    response = client.post(
+        f"/amin_edit_user{target.id}",
+        data={
+            "role": "admin",
+            "justification": "testing feature",
+        },
+        follow_redirects=True,
+    )
+
+    user = User.query.filter_by(username="testuser").first()
+
+    # Assert successful process
+    assert response.status == 200
+    assert user.role == "admin"
 
 
 def test_user_cannot_edit_user_role():

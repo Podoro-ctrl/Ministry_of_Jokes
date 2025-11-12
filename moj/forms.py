@@ -67,14 +67,14 @@ class AdminJokeForm(JokeForm):
 
 
 class AdminUserForm(FlaskForm):
-    """Form for submitting a new admin joke."""
+    """Form for submitting a role update."""
     user = TextAreaField('User', validators=[DataRequired()])
     role = TextAreaField('Role', validators=[DataRequired()])
     justification = TextAreaField(
         'Admin Justification', validators=[DataRequired(), Length(min=5, max=255)])
     submit = SubmitField('Update User Role')
 
-    def validate_username(self, username):
-        user = User.query.filter_by(username=username.data).first()
-        if user is None:
+    def validate_username(self, user):
+        user_test = User.query.filter_by(user=user.data).first()
+        if user_test is None:
             raise ValidationError("Please enter a valid username.")

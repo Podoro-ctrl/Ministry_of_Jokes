@@ -207,7 +207,8 @@ def admin_edit_user(user_id):
     if current_user.role != 'admin':
         abort(403)
 
-    form = AdminUserForm()
+    user = User.query.get_or_404(user_id)
+    form = AdminUserForm(obj=user)
 
     # 2. On GET, query for the user being edited and pre-populate the form.
     if request.method == 'GET':

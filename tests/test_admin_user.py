@@ -34,7 +34,7 @@ def test_admin_can_edit_user_role(client):
     )
 
     admin = User.query.filter_by(username="testadmin").first()
-    admin.role = admin
+    admin.role = "admin"
     db.session.commit()
 
     # 2. Log in with the admin account

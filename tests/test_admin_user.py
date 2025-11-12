@@ -62,7 +62,7 @@ def test_admin_can_edit_user_role(client):
     assert user.role == "admin"
 
 
-def test_user_cannot_edit_user_role():
+def test_user_cannot_edit_user_role(client):
     """
     GIVEN: A regular user_a and a logged-in user_b.
     WHEN: user_b attempts to POST to /admin/edit_user/<user_a_id>

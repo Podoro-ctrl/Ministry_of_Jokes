@@ -69,4 +69,50 @@ def test_user_cannot_edit_user_role(client):
     WHEN: user_b attempts to POST to /admin/edit_user/<user_a_id>
     THEN: The response is 403 Forbidden and the user_A.role is not changed.
     """
-    assert True
+    # 1. Register a new user and an admin
+    client.post(
+        "/register",
+        data={
+            "username": "testuser",
+            "email": "test@example.com",
+            "password": "password",
+            "password2": "password",
+        },
+        follow_redirects=True,
+    )
+
+    client.post(
+        "/register",
+        data={
+            "username": "testuser2",
+            "email": "test2@example.com",
+            "password": "password",
+            "password2": "password",
+        },
+        follow_redirects=True,
+    )
+
+    # 2. Log in with the user_b account
+    client.post(
+        "/login",
+        data={"username": "testuser2", "password": "password"},
+        follow_redirects=True,
+    )
+
+    # 3. Try to change user_a to an admin
+    target = User.query.filter_by(username="testuser").first()
+    response = client.post(
+        f"/admin/edit_user/{target.id}",
+        data={
+            "user": "testuser",
+            "role": "admin",
+            "justification": "testing feature",
+        },
+        follow_redirects=True,
+    )
+
+    user = User.query.filter_by(username="testuser").first()
+
+    # Assert successful process
+    assert response.status_code == 403
+    assert user.role != "admin"

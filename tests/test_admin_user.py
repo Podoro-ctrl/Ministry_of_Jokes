@@ -1,3 +1,6 @@
+from moj.models import User
+from moj import db
+
 def test_admin_can_edit_user_role():
     """
     GIVEN: A regular user and a logged-in admin_user.
@@ -41,9 +44,9 @@ def test_admin_can_edit_user_role():
     )
 
     # 3. Change the regular user to an admin
-    target = User.query.filter_by(username="testuer").first()
+    target = User.query.filter_by(username="testuser").first()
     response = client.post(
-        f"/amin_edit_user{target.id}",
+        f"/amin_edit_user/{target.id}",
         data={
             "role": "admin",
             "justification": "testing feature",

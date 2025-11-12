@@ -74,7 +74,7 @@ class AdminUserForm(FlaskForm):
         'Admin Justification', validators=[DataRequired(), Length(min=5, max=255)])
     submit = SubmitField('Update User Role')
 
-    def validate_username(self, user):
-        user_test = User.query.filter_by(user=user.data).first()
-        if user_test is None:
+    def validate_username(self, field):
+        user = User.query.filter_by(username=field.data).first()
+        if user is None:
             raise ValidationError("Please enter a valid username.")

@@ -1,6 +1,7 @@
 from moj.models import User
 from moj import db
 
+
 def test_admin_can_edit_user_role(client):
     """
     GIVEN: A regular user and a logged-in admin_user.

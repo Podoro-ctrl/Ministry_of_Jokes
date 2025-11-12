@@ -37,17 +37,22 @@ class User(UserMixin, db.Model):
 class Joke(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     body = db.Column(db.String(280), nullable=False)
-    timestamp = db.Column(db.DateTime, index=True, default=datetime.datetime.utcnow)
+    timestamp = db.Column(
+        db.DateTime,
+        index=True,
+        default=datetime.datetime.utcnow
+    )
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
-    
+
     ratings = db.relationship('Rating', backref='joke', lazy='dynamic')
-    
+
     def average_rating(self):
         """Calculates the average rating for this joke."""
-        avg = db.session.query(func.avg(Rating.score)) \
-            .filter(Rating.joke_id == self.id) \
-            .scalar() # .scalar() returns a single value (or None)
-        
+        avg = (
+            db.session.query(func.avg(Rating.score))
+            .filter(Rating.joke_id == self.id)
+            .scalar()  # .scalar() returns a single value (or None)
+        )
         return round(avg, 1) if avg else "Not rated"
 
     def __repr__(self):
@@ -57,7 +62,11 @@ class Joke(db.Model):
 class Rating(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     score = db.Column(db.Integer, index=True, nullable=False)
-    timestamp = db.Column(db.DateTime, index=True, default=datetime.datetime.now(datetime.timezone.utc))
+    timestamp = db.Column(
+        db.DateTime,
+        index=True,
+        default=datetime.datetime.utcnow
+    )
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
     joke_id = db.Column(db.Integer, db.ForeignKey('joke.id'))
 

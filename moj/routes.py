@@ -1,8 +1,8 @@
 from moj import app, db
 from flask import render_template, redirect, url_for, request, flash, abort
 from flask_login import login_user, logout_user, current_user, login_required
-from moj.models import User, Joke
-from moj.forms import LoginForm, RegistrationForm, JokeForm, ChangePasswordForm, AdminJokeForm
+from moj.models import User, Joke, Rating
+from moj.forms import LoginForm, RegistrationForm, JokeForm, ChangePasswordForm, AdminJokeForm, RatingForm
 
 
 @app.route('/')
@@ -152,6 +152,41 @@ def edit_joke(joke_id):
         form.body.data = joke.body
 
     return render_template('edit_joke.html', title='Edit Joke', form=form, joke=joke)
+
+
+@app.route('/rate_joke/<int:joke_id>', methods=['GET', 'POST'])
+@login_required
+def rate_joke(joke_id):
+    joke = Joke.query.get_or_404(joke_id)
+    form = RatingForm()
+
+    # --- RBAC / Business Logic Checks ---
+    # 1. You can't rate your own joke
+    if joke.author == current_user:
+        flash("You cannot rate your own joke.", "error")
+        return redirect(url_for('index'))
+
+    # 2. You can only rate a joke once
+    existing_rating = Rating.query.filter_by(user_id=current_user.id,
+                                             joke_id=joke.id).first()
+    if existing_rating:
+        flash("You have already rated this joke.", "info")
+        return redirect(url_for('index'))
+    # --- End Checks ---
+
+    if form.validate_on_submit():
+        new_rating = Rating(
+            score=form.score.data,
+            user_id=current_user.id,
+            joke_id=joke.id
+        )
+        db.session.add(new_rating)
+        db.session.commit()
+        flash("Your rating has been submitted!", "success")
+        return redirect(url_for('index'))
+
+    return render_template('rate_joke.html', title='Rate Joke',
+                           form=form, joke=joke)
 
 
 @app.route('/delete_joke/<int:joke_id>', methods=['POST'])

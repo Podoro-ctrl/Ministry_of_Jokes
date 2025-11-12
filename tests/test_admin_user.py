@@ -59,7 +59,7 @@ def test_admin_can_edit_user_role(client):
     user = User.query.filter_by(username="testuser").first()
 
     # Assert successful process
-    assert response.status == 200
+    assert response.status_code == 200
     assert user.role == "admin"
 
 

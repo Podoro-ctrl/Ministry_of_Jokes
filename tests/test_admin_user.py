@@ -47,8 +47,9 @@ def test_admin_can_edit_user_role(client):
     # 3. Change the regular user to an admin
     target = User.query.filter_by(username="testuser").first()
     response = client.post(
-        f"/amin_edit_user/{target.id}",
+        f"/admin/edit_user/{target.id}",
         data={
+            "user": "testuser",
             "role": "admin",
             "justification": "testing feature",
         },

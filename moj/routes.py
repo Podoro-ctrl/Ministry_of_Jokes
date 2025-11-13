@@ -2,7 +2,8 @@ from moj import app, db
 from flask import render_template, redirect, url_for, request, flash, abort
 from flask_login import login_user, logout_user, current_user, login_required
 from moj.models import User, Joke
-from moj.forms import LoginForm, RegistrationForm, JokeForm, ChangePasswordForm, AdminJokeForm
+from moj.forms import (LoginForm, RegistrationForm, JokeForm, ChangePasswordForm,
+                       AdminJokeForm, AdminUserForm)
 
 
 @app.route('/')
@@ -197,3 +198,38 @@ def admin_edit_joke(joke_id):
 
     return render_template('admin_edit_joke.html',
                            title='Admin Edit Joke', form=form, joke=joke)
+
+
+@app.route('/admin/edit_user/<int:user_id>', methods=['GET', 'POST'])
+@login_required
+def admin_edit_user(user_id):
+    # 1. RBAC Check — Only admins may access this route
+    if current_user.role != 'admin':
+        abort(403)
+
+    # 2. Query for the user being edited
+    user = User.query.get_or_404(user_id)
+
+    form = AdminUserForm()
+
+    # 3. POST: Process form submission
+    if form.validate_on_submit():
+        # Update user role if changed
+        user.role = form.role.data
+
+        # Commit change + justification log (future)
+        db.session.commit()
+
+        flash('User updated successfully.', 'success')
+        return redirect(url_for('admin_panel'))
+
+    # 4. GET: Pre-populate form with existing user data
+    elif request.method == 'GET':
+        form.role.data = user.role
+
+    return render_template(
+        'admin_edit_user.html',
+        title='Admin Edit User',
+        form=form,
+        user=user
+    )

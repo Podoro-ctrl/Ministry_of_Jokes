@@ -64,3 +64,11 @@ class AdminJokeForm(JokeForm):
     # We just add the new field:
     justification = TextAreaField('Admin Justification',
                                   validators=[DataRequired(), Length(min=5, max=256)])
+
+
+class AdminUserForm(FlaskForm):
+    """Form for admin modification of user accounts."""
+    role = StringField('Role', validators=[DataRequired()])
+    justification = TextAreaField('Admin Justification',
+                                  validators=[DataRequired(), Length(min=5, max=256)])
+    submit = SubmitField('Submit Changes')

@@ -1,4 +1,3 @@
-# In moj/forms.py
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, BooleanField, SubmitField, SelectField
 from wtforms.validators import DataRequired, ValidationError, Email, EqualTo
@@ -21,7 +20,8 @@ class RegistrationForm(FlaskForm):
     email = StringField('Email', validators=[DataRequired(), Email()])
     password = PasswordField('Password', validators=[DataRequired()])
     password2 = PasswordField(
-        'Repeat Password', validators=[DataRequired(), EqualTo('password')])
+        'Repeat Password', validators=[DataRequired(), EqualTo('password')]
+    )
     submit = SubmitField('Register')
 
     # Custom validator
@@ -49,8 +49,10 @@ class ChangePasswordForm(FlaskForm):
 
 class JokeForm(FlaskForm):
     """Form for submitting a new joke."""
-    body = TextAreaField('Joke Body', validators=[
-        DataRequired(), Length(min=1, max=280)])
+    body = TextAreaField(
+        'Joke Body',
+        validators=[DataRequired(), Length(min=1, max=280)],
+    )
     submit = SubmitField('Submit Joke')
 
 
@@ -60,14 +62,14 @@ class AdminJokeForm(JokeForm):
     justification field for admin actions.
     """
     # We inherit 'body' and 'submit' from JokeForm
-
-    # We just add the new field:
-    justification = TextAreaField('Admin Justification',
-                                  validators=[DataRequired(), Length(min=5, max=256)])
+    justification = TextAreaField(
+        'Admin Justification',
+        validators=[DataRequired(), Length(min=5, max=256)],
+    )
 
 
 class AdminUserForm(FlaskForm):
-    """Admin-only form with just the extra attributes for user management."""
+    """Admin-only form with extra attributes for user management."""
     role = SelectField(
         'Role',
         choices=[('user', 'User'), ('admin', 'Admin')],
@@ -75,3 +77,20 @@ class AdminUserForm(FlaskForm):
     )
     force_reset = BooleanField('Require password reset on next login')
     submit = SubmitField('Save')
+
+
+class RatingForm(FlaskForm):
+    """Form for submitting a rating for a joke."""
+    # We use 'coerce=int' to make sure the data comes back as a number
+    score = SelectField(
+        'Rating (1-5)',
+        choices=[
+            (1, '1 Star'),
+            (2, '2 Stars'),
+            (3, '3 Stars'),
+            (4, '4 Stars'),
+            (5, '5 Stars'),
+        ],
+        coerce=int,
+    )
+    submit = SubmitField('Submit Rating')

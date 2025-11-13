@@ -170,3 +170,14 @@ We added a feature '/profile/<username>' to show a user's profile page with thei
     * **`@al47`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/35
     * **`@jonlongf`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/33
 * **Reflection:** This was a solid exercise in reusing the ICE 11 admin-edit pattern on a new model. The trickiest part was wiring up the RBAC check and tests so that only admins can change roles while still pre-populating the form correctly and requiring a justification for every change.
+
+#### ICE 12: "Joke Ratings" (Many-to-Many)
+* **Date:** 2025-11-12
+* **Team Members Present:** `@al47`, `@jonlongf`, `@liansia`, `@trimedio`
+* **Roles:**
+    * Repo Admin: `@trimedio`
+    * Dev Crew (Backend): `@jonlongf`, `@liansia`
+    * Process Lead: `@al47`
+    * QA Crew: `@jonlongf`
+* **Summary of Work:** We implemented a full-stack “Joke Rating” feature. We added a new Rating model as a many-to-many association between User and Joke, created a RatingForm, built the `/rate_joke` route with validation to prevent self-ratings or duplicate ratings, added templates for rating display and submission, and wrote unit/functional tests to verify the logic.
+* **Evidence & Reflection:** This was our first time implementing a many-to-many relationship. It showed how join tables can store richer interactions between entities beyond simple ownership or likes. Using this same pattern, we could build features like favorites/bookmarks, comment likes, friendships with status or date accepted, or user achievements with progress tracking.

@@ -1,6 +1,6 @@
 # In moj/forms.py
 from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, BooleanField, SubmitField
+from wtforms import StringField, PasswordField, BooleanField, SubmitField, SelectField
 from wtforms.validators import DataRequired, ValidationError, Email, EqualTo
 from moj.models import User
 from wtforms import TextAreaField
@@ -64,3 +64,14 @@ class AdminJokeForm(JokeForm):
     # We just add the new field:
     justification = TextAreaField('Admin Justification',
                                   validators=[DataRequired(), Length(min=5, max=256)])
+
+
+class AdminUserForm(FlaskForm):
+    """Admin-only form with just the extra attributes for user management."""
+    role = SelectField(
+        'Role',
+        choices=[('user', 'User'), ('admin', 'Admin')],
+        validators=[DataRequired()],
+    )
+    force_reset = BooleanField('Require password reset on next login')
+    submit = SubmitField('Save')

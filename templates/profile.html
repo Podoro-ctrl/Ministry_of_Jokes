@@ -5,6 +5,15 @@
   <p>Email: {{ user.email }}</p>
   <p>Role: {{ user.role }}</p>
 
+  {# Admin-only link to edit this user #}
+  {% if current_user.is_authenticated and current_user.role == 'admin' %}
+    <p>
+      <a href="{{ url_for('admin_edit_user', user_id=user.id) }}">
+        [Admin] Edit This User
+      </a>
+    </p>
+  {% endif %}
+
   <hr>
 
   <h2>Jokes by {{ user.username }}:</h2>
@@ -20,6 +29,7 @@
 
       <p><b>Rating: {{ joke.average_rating() }} / 5.0</b></p>
 
+      {# Rating controls #}
       {% if joke.author != current_user %}
         {% set existing_rating = joke.ratings.filter_by(user_id=current_user.id).first() %}
         {% if not existing_rating %}
@@ -29,16 +39,13 @@
         {% endif %}
       {% endif %}
 
+      {# Author vs Admin edit/delete controls #}
       {% if current_user.is_authenticated and joke.author_id == current_user.id %}
         <p><a href="{{ url_for('edit_joke', joke_id=joke.id) }}">Edit Joke</a></p>
         <form action="{{ url_for('delete_joke', joke_id=joke.id) }}" method="POST">
           <input type="submit" value="Delete This Joke" onclick="return confirm('Are you sure?');">
         </form>
-      {% endif %}
-
-      {% if joke.author == current_user %}
-        <p><a href="{{ url_for('edit_joke', joke_id=joke.id) }}">Edit Joke</a></p>
-      {% elif current_user.role == 'admin' %}
+      {% elif current_user.is_authenticated and current_user.role == 'admin' %}
         <p><a href="{{ url_for('admin_edit_joke', joke_id=joke.id) }}">Edit Joke</a></p>
       {% endif %}
     </div>

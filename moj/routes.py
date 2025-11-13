@@ -2,8 +2,15 @@ from moj import app, db
 from flask import render_template, redirect, url_for, request, flash, abort
 from flask_login import login_user, logout_user, current_user, login_required
 from moj.models import User, Joke, Rating
-from moj.forms import (LoginForm, RegistrationForm, JokeForm, ChangePasswordForm,
-                       AdminJokeForm, RatingForm)
+from moj.forms import (
+    LoginForm,
+    RegistrationForm,
+    JokeForm,
+    ChangePasswordForm,
+    AdminJokeForm,
+    AdminUserForm,
+    RatingForm,
+)
 
 
 @app.route('/')
@@ -69,7 +76,9 @@ def change_password():
         flash('Your password has been changed successfully.')
         return redirect(url_for('profile', username=current_user.username))
 
-    return render_template('change_password.html', title='Change Password', form=form)
+    return render_template('change_password.html',
+                           title='Change Password',
+                           form=form)
 
 
 @app.route('/staff_lounge')
@@ -88,10 +97,12 @@ def admin_panel():
     users = User.query.order_by(User.username).all()
     jokes = Joke.query.order_by(Joke.timestamp.desc()).all()
 
-    return render_template('admin_panel.html',
-                           title="Admin Panel",
-                           users=users,
-                           jokes=jokes)
+    return render_template(
+        'admin_panel.html',
+        title="Admin Panel",
+        users=users,
+        jokes=jokes,
+    )
 
 
 @app.route('/register', methods=['GET', 'POST'])
@@ -108,7 +119,7 @@ def register():
         flash('Congratulations, you are now a registered user!')
         return redirect(url_for('login'))
 
-    return render_template('register.html', title='Register', form=form)  # Pass 'form'
+    return render_template('register.html', title='Register', form=form)
 
 
 @app.route('/profile/<username>')  # <-- This is a dynamic route!
@@ -123,7 +134,9 @@ def profile(username):
 
     # 2. Query for that user's jokes
     #    This is the "R" in CRUD for the Joke model, filtered!
-    jokes = Joke.query.filter_by(author=user).order_by(Joke.timestamp.desc()).all()
+    jokes = Joke.query.filter_by(
+        author=user
+    ).order_by(Joke.timestamp.desc()).all()
 
     # 3. Pass the user and their jokes to the template
     return render_template('profile.html', user=user, jokes=jokes)
@@ -152,7 +165,10 @@ def edit_joke(joke_id):
         # Pre-populate on initial load
         form.body.data = joke.body
 
-    return render_template('edit_joke.html', title='Edit Joke', form=form, joke=joke)
+    return render_template('edit_joke.html',
+                           title='Edit Joke',
+                           form=form,
+                           joke=joke)
 
 
 @app.route('/rate_joke/<int:joke_id>', methods=['GET', 'POST'])
@@ -168,8 +184,10 @@ def rate_joke(joke_id):
         return redirect(url_for('index'))
 
     # 2. You can only rate a joke once
-    existing_rating = Rating.query.filter_by(user_id=current_user.id,
-                                             joke_id=joke.id).first()
+    existing_rating = Rating.query.filter_by(
+        user_id=current_user.id,
+        joke_id=joke.id,
+    ).first()
     if existing_rating:
         flash("You have already rated this joke.", "info")
         return redirect(url_for('index'))
@@ -179,15 +197,19 @@ def rate_joke(joke_id):
         new_rating = Rating(
             score=form.score.data,
             user_id=current_user.id,
-            joke_id=joke.id
+            joke_id=joke.id,
         )
         db.session.add(new_rating)
         db.session.commit()
         flash("Your rating has been submitted!", "success")
         return redirect(url_for('index'))
 
-    return render_template('rate_joke.html', title='Rate Joke',
-                           form=form, joke=joke)
+    return render_template(
+        'rate_joke.html',
+        title='Rate Joke',
+        form=form,
+        joke=joke,
+    )
 
 
 @app.route('/delete_joke/<int:joke_id>', methods=['POST'])
@@ -231,5 +253,45 @@ def admin_edit_joke(joke_id):
     elif request.method == 'GET':
         form.body.data = joke.body
 
-    return render_template('admin_edit_joke.html',
-                           title='Admin Edit Joke', form=form, joke=joke)
+    return render_template(
+        'admin_edit_joke.html',
+        title='Admin Edit Joke',
+        form=form,
+        joke=joke,
+    )
+
+
+@app.route('/admin/edit_user/<int:user_id>', methods=['GET', 'POST'])
+@login_required
+def admin_edit_user(user_id):
+    """Admin can edit user attributes like role."""
+    # Manual RBAC check
+    if current_user.role != 'admin':
+        abort(403)
+
+    # Query for the user being edited (404 if missing)
+    user = User.query.get_or_404(user_id)
+
+    form = AdminUserForm()
+
+    if form.validate_on_submit():
+        # Update role if it changed
+        if user.role != form.role.data:
+            user.role = form.role.data
+
+        # Commit saves all changes (and any audit log you add later)
+        db.session.commit()
+
+        flash(f"Updated {user.username}'s role to '{user.role}'.", 'success')
+        return redirect(url_for('admin_panel'))
+
+    elif request.method == 'GET':
+        # Pre-populate current role on initial load
+        form.role.data = user.role
+
+    return render_template(
+        'admin_edit_user.html',
+        title='Edit User (Admin)',
+        form=form,
+        user=user,
+    )

@@ -148,7 +148,7 @@ We added a feature '/profile/<username>' to show a user's profile page with thei
     * **Justification:** We chose Ty's because the code functioned well, passed all tests, and looks clean, while also doing the extra credit.
 
 
-    #### ICE 11: "Admin Powers & Inheritance"
+#### ICE 11: "Admin Powers & Inheritance"
 * **Date:** 2025-11-10
 * **Team Members Present:** `@al47`, `@jonlongf`, `@liansia`, `@trimedio`
 * **Roles:**
@@ -158,3 +158,15 @@ We added a feature '/profile/<username>' to show a user's profile page with thei
     * QA Crew: `@jonlongf`
 * **Summary of Work:** Refactored the app to load configuration variables from a .env file, added a flask init-admin CLI command to assign admin privileges, and implemented the “Admin-Modify-Joke” feature using AdminJokeForm inheritance and a new admin_panel dashboard.
 * **Evidence & Reflection:** Extending `JokeForm` and `edit_joke.html` makes our code easier to maintain since any updates to the main form or layout automatically apply to the admin version. It saves time and keeps things consistent. The downside is that changes to the parent could accidentally break the child templates if we’re not careful. Adding the `justification` field showed how separating the front-end and back-end lets us add new features without reworking everything else. The trade-off is that it takes more coordination and testing to keep everything working smoothly. Overall, this setup makes the project more flexible and organized but means we need to stay on top of documentation and version control.
+
+
+### Assignment 11 (A11): Admin Modify User
+* **Date:** 2025-11-12
+* **Chosen PR:** https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/36
+* **Justification:** We chose this PR as it was well documented and successfully implemented what was asked. 
+* **Individual Contributions:**
+    * **`@trimedio`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/36
+    * **`@liansia`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/37
+    * **`@al47`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/35
+    * **`@jonlongf`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/33
+* **Reflection:** This was a solid exercise in reusing the ICE 11 admin-edit pattern on a new model. The trickiest part was wiring up the RBAC check and tests so that only admins can change roles while still pre-populating the form correctly and requiring a justification for every change.

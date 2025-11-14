@@ -1,6 +1,7 @@
 from moj import app, db
 from flask import render_template, redirect, url_for, request, flash, abort
 from flask_login import login_user, logout_user, current_user, login_required
+from moj.decorators import admin_required, author_required
 from moj.models import User, Joke, Rating
 from moj.forms import (
     LoginForm,
@@ -89,11 +90,9 @@ def staff_lounge():
 
 @app.route('/admin_panel')
 @login_required
+@admin_required
 def admin_panel():
-    if current_user.role != 'admin':
-        abort(403)
 
-    # Get data for the dashboard
     users = User.query.order_by(User.username).all()
     jokes = Joke.query.order_by(Joke.timestamp.desc()).all()
 
@@ -144,13 +143,10 @@ def profile(username):
 
 @app.route('/edit_joke/<int:joke_id>', methods=['GET', 'POST'])
 @login_required
+@author_required
 def edit_joke(joke_id):
     """Edit an existing joke."""
     joke = Joke.query.get_or_404(joke_id)
-
-    # Authorization
-    if joke.author != current_user:
-        abort(403)
 
     form = JokeForm()
 

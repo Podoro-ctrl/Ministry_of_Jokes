@@ -2,6 +2,7 @@ from moj import app, db
 from flask import render_template, redirect, url_for, request, flash, abort
 from flask_login import login_user, logout_user, current_user, login_required
 from moj.models import User, Joke, Rating
+from moj.decorators import admin_required
 from moj.forms import (
     LoginForm,
     RegistrationForm,
@@ -89,10 +90,8 @@ def staff_lounge():
 
 @app.route('/admin_panel')
 @login_required
+@admin_required
 def admin_panel():
-    if current_user.role != 'admin':
-        abort(403)
-
     # Get data for the dashboard
     users = User.query.order_by(User.username).all()
     jokes = Joke.query.order_by(Joke.timestamp.desc()).all()
@@ -230,11 +229,8 @@ def delete_joke(joke_id):
 
 @app.route('/admin/edit_joke/<int:joke_id>', methods=['GET', 'POST'])
 @login_required
+@admin_required
 def admin_edit_joke(joke_id):
-    # 1. RBAC Check
-    if current_user.role != 'admin':
-        abort(403)
-
     joke = Joke.query.get_or_404(joke_id)
     form = AdminJokeForm()  # <-- Use the new admin form
 
@@ -263,11 +259,9 @@ def admin_edit_joke(joke_id):
 
 @app.route('/admin/edit_user/<int:user_id>', methods=['GET', 'POST'])
 @login_required
+@admin_required
 def admin_edit_user(user_id):
     """Admin can edit user attributes like role."""
-    # Manual RBAC check
-    if current_user.role != 'admin':
-        abort(403)
 
     # Query for the user being edited (404 if missing)
     user = User.query.get_or_404(user_id)

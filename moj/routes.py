@@ -95,6 +95,14 @@ def admin_panel():
 
     users = User.query.order_by(User.username).all()
     jokes = Joke.query.order_by(Joke.timestamp.desc()).all()
+    
+    # A clean, fast, and maintainable query
+    admin_types = [UserAction.ADMIN_EDIT_JOKE, UserAction.ADMIN_EDIT_USER]
+
+    actions = UserAction.query.filter(
+        UserAction.action_type.in_(admin_types) # <-- Using .in_()
+    ).order_by(UserAction.timestamp.desc()).all()
+
 
     return render_template(
         'admin_panel.html',

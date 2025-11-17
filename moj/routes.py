@@ -2,7 +2,7 @@ from moj import app, db
 from flask import render_template, redirect, url_for, request, flash, abort
 from flask_login import login_user, logout_user, current_user, login_required
 from moj.decorators import admin_required, author_required
-from moj.models import User, Joke, Rating
+from moj.models import User, Joke, Rating, UserAction
 from moj.forms import (
     LoginForm,
     RegistrationForm,
@@ -226,24 +226,28 @@ def delete_joke(joke_id):
 
 @app.route('/admin/edit_joke/<int:joke_id>', methods=['GET', 'POST'])
 @login_required
+@admin_required  # (from A12)
 def admin_edit_joke(joke_id):
     # 1. RBAC Check
-    if current_user.role != 'admin':
-        abort(403)
-
     joke = Joke.query.get_or_404(joke_id)
     form = AdminJokeForm()  # <-- Use the new admin form
 
     if form.validate_on_submit():
         # 2. Perform the action
         joke.body = form.body.data
+
+        new_action = UserAction(
+            user=current_user,
+            action_type=UserAction.ADMIN_EDIT_JOKE,  # <-- Use the constant!
+            target_type="Joke",
+            target_id=joke.id,
+            details=form.justification.data  # <-- Save the justification!
+        )
+        db.session.add(new_action)
+
         db.session.commit()
 
-        # 3. TODO (Lec 10): Log the action
-        # We have the justification: form.justification.data
-        # We will save this to an audit log in a future lecture.
-
-        flash('Admin edit successful.')
+        flash('Admin edit successful. Action logged.')
         return redirect(url_for('admin_panel'))
 
     elif request.method == 'GET':

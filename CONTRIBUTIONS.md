@@ -171,6 +171,7 @@ We added a feature '/profile/<username>' to show a user's profile page with thei
     * **`@jonlongf`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/33
 * **Reflection:** This was a solid exercise in reusing the ICE 11 admin-edit pattern on a new model. The trickiest part was wiring up the RBAC check and tests so that only admins can change roles while still pre-populating the form correctly and requiring a justification for every change.
 
+
 #### ICE 12: "Joke Ratings" (Many-to-Many)
 * **Date:** 2025-11-12
 * **Team Members Present:** `@al47`, `@jonlongf`, `@liansia`, `@trimedio`

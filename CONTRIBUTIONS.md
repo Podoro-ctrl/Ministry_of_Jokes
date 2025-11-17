@@ -182,3 +182,15 @@ We added a feature '/profile/<username>' to show a user's profile page with thei
     * QA Crew: `@jonlongf`
 * **Summary of Work:** We implemented a full-stack “Joke Rating” feature. We added a new Rating model as a many-to-many association between User and Joke, created a RatingForm, built the `/rate_joke` route with validation to prevent self-ratings or duplicate ratings, added templates for rating display and submission, and wrote unit/functional tests to verify the logic.
 * **Evidence & Reflection:** This was our first time implementing a many-to-many relationship. It showed how join tables can store richer interactions between entities beyond simple ownership or likes. Using this same pattern, we could build features like favorites/bookmarks, comment likes, friendships with status or date accepted, or user achievements with progress tracking.
+
+
+#### HW 7 (A13): The "@admin_required" Decorator
+* **Date:** 2025-11-14
+* **Chosen PR:** https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/41
+* **Justification:** It implemented the solution correctly and included the extra credit
+* **Individual Contributions:**
+    * **`@trimedio`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/43
+    * **`@liansia`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/42
+    * **`@al47`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/41
+    * **`@jonlongf`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/40
+* **Reflection:** Decorators are a cleaner way to abstract security logic. It made our routes file much easier to read and are better for development in the long run.

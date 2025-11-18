@@ -151,6 +151,8 @@ def test_login_creates_log_entry(client):
         action_type=UserAction.LOGIN,
         user_id=user.id,
     ).first()
+    
+    db.session.commit()
 
     assert action is not None
     assert action.user_id == user.id

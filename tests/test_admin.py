@@ -63,7 +63,7 @@ def test_admin_can_edit_joke_route(client, app):
 
     log = UserAction.query.filter_by(
         action_type=UserAction.ADMIN_EDIT_JOKE,
-        admin_uesr_id=admin_id,
+        user_id=user_id,
     ).first()
 
     assert log is not None

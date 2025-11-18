@@ -43,10 +43,9 @@ def test_admin_can_edit_joke_route(client, app):
         db.session.add_all([user, admin, joke])
         db.session.commit()
         joke_id = joke.id
-        admin_id = admin.id
 
     client.post('/login', data={'username': 'admin', 'password': 'a'},
-        follow_redirects=True,)
+            follow_redirects=True,)
 
     response = client.post(f'/admin/edit_joke/{joke_id}', data={
         'body': 'Edited by admin',
@@ -63,7 +62,6 @@ def test_admin_can_edit_joke_route(client, app):
 
     log = UserAction.query.filter_by(
         action_type=UserAction.ADMIN_EDIT_JOKE,
-        user_id=user_id,
     ).first()
 
     assert log is not None

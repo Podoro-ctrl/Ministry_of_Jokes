@@ -144,7 +144,7 @@ def test_login_creates_log_entry(client):
         data={"username": "testuser", "password": "password"},
         follow_redirects=True,
     )
- 
+
     user = User.query.filter_by(username="testuser").first()
 
     action = UserAction.query.filter_by(

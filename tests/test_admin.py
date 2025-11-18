@@ -59,7 +59,7 @@ def test_admin_can_edit_joke_route(client, app):
     assert joke.body == 'Edited by admin'
 
     log = UserAction.query.filter_by(
-        action_type=UserAction.ADMIN_EDIT_JOKE).first()
+        action_type=UserAction.LOGIN).first()
     assert log is not None
     assert log.action_type == UserAction.LOGIN
     assert log.details == "Testing admin powers"

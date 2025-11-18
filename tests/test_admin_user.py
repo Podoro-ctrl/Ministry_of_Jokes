@@ -75,7 +75,7 @@ def test_admin_can_edit_user_role(client):
         target_user_id=target.id
     ).first()
     assert updated.role == "admin"
-    assert action.justification == "Promoting for moderation duties"
+    assert action.details == "Promoting for moderation duties"
 
 
 def test_user_cannot_edit_user_role(client):

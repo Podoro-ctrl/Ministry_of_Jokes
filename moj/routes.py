@@ -287,11 +287,11 @@ def admin_edit_user(user_id):
             user.role = form.role.data
 
         new_action = UserAction(
-            user = current_user,
-            action_type = UserAction.ADMIN_EDIT_USER,
-            target_type = "User",
-            target_id = user.id,
-            details = form.justification.data
+            user=current_user,
+            action_type=UserAction.ADMIN_EDIT_USER,
+            target_type="User",
+            target_id=user.id,
+            details=form.justification.data
         )
 
         db.session.add(new_action)

@@ -73,8 +73,7 @@ class AdminUserForm(FlaskForm):
     role = SelectField(
         'Role',
         choices=[('user', 'User'), ('admin', 'Admin')],
-        validators=[DataRequired()],
-    
+        validators=[DataRequired()], 
     )
     justification = TextAreaField(
         'Admin Justification',

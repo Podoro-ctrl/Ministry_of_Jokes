@@ -1,7 +1,7 @@
 import pytest
 
 from moj import app, db
-from moj.models import User
+from moj.models import User, UserAction
 
 
 @pytest.fixture

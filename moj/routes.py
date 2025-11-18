@@ -52,6 +52,12 @@ def login():
             flash('Invalid username or password')
             return redirect(url_for('login'))
         login_user(user, remember=form.remember_me.data)
+        new_action = UserAction(
+            user=current_user,
+            action_type=UserACtion.LOGIN
+        )
+        db.session.add(new_action)
+        db.session.commit()
         return redirect(url_for('index'))
 
     return render_template('login.html', title='Sign In', form=form)  # Pass 'form'

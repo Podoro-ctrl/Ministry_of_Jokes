@@ -1,4 +1,4 @@
-from moj.models import User
+from moj.models import User, UserAction
 from moj import db
 
 

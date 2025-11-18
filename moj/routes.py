@@ -54,7 +54,7 @@ def login():
         login_user(user, remember=form.remember_me.data)
         new_action = UserAction(
             user=current_user,
-            action_type=UserACtion.LOGIN
+            action_type=UserAction.LOGIN
         )
         db.session.add(new_action)
         db.session.commit()

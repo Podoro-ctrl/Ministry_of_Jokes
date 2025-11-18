@@ -45,7 +45,7 @@ def test_admin_can_edit_joke_route(client, app):
         joke_id = joke.id
 
     client.post('/login', data={'username': 'admin', 'password': 'a'},
-            follow_redirects=True,)
+                follow_redirects=True,)
 
     response = client.post(f'/admin/edit_joke/{joke_id}', data={
         'body': 'Edited by admin',

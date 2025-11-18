@@ -70,7 +70,12 @@ def test_admin_can_edit_user_role(client):
 
     # Re-load from DB to verify change
     updated = User.query.get(target.id)
+    action = UserAction.query.filter_by(
+        action_type=UserAction.ADMIN_EDIT_USER,
+        target_user_id=target.id
+    ).first()
     assert updated.role == "admin"
+    assert action.justification == "Promoting for moderation duties"
 
 
 def test_user_cannot_edit_user_role(client):

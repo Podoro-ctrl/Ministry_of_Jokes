@@ -269,6 +269,7 @@ def admin_edit_joke(joke_id):
 
 @app.route('/admin/edit_user/<int:user_id>', methods=['GET', 'POST'])
 @login_required
+@admin_required
 def admin_edit_user(user_id):
     """Admin can edit user attributes like role."""
     # Manual RBAC check
@@ -284,6 +285,16 @@ def admin_edit_user(user_id):
         # Update role if it changed
         if user.role != form.role.data:
             user.role = form.role.data
+
+        new_action = UserAction(
+            user = current_user,
+            action_type = UserAction.ADMIN_EDIT_USER,
+            target_type = "User",
+            target_id = user.id,
+            details = form.justification.data
+        )
+
+        db.session.add(new_action)
 
         # Commit saves all changes (and any audit log you add later)
         db.session.commit()

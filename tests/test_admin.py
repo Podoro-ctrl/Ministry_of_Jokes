@@ -43,14 +43,16 @@ def test_admin_can_edit_joke_route(client, app):
         db.session.add_all([user, admin, joke])
         db.session.commit()
         joke_id = joke.id
+        admin_id = admin.id
 
-    client.post('/login', data={'username': 'admin', 'password': 'a'})
+    client.post('/login', data={'username': 'admin', 'password': 'a'},
+        follow_redirects=True,)
+
     response = client.post(f'/admin/edit_joke/{joke_id}', data={
         'body': 'Edited by admin',
         'justification': 'Testing admin powers'
     }, follow_redirects=True)
 
-    db.session.commit()
     assert response.status_code == 200
     assert b'Admin Panel' in response.data
 
@@ -58,10 +60,14 @@ def test_admin_can_edit_joke_route(client, app):
     with app.app_context():
         joke = Joke.query.get_or_404(joke_id)
     assert joke.body == 'Edited by admin'
-    
-    log = UserAction.query.filter_by().first()
+
+    log = UserAction.query.filter_by(
+        action_type=UserAction.ADMIN_EDIT_JOKE,
+        admin_uesr_id=admin_id,
+    ).first()
+
     assert log is not None
-    assert log.action_type == UserAction.LOGIN
+    assert log.action_type == UserAction.ADMIN_EDIT_JOKE
     assert log.details == "Testing admin powers"
 
 

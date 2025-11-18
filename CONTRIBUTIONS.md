@@ -194,3 +194,17 @@ We added a feature '/profile/<username>' to show a user's profile page with thei
     * **`@al47`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/41
     * **`@jonlongf`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/40
 * **Reflection:** Decorators are a cleaner way to abstract security logic. It made our routes file much easier to read and are better for development in the long run.
+
+
+#### ICE 13: "The Logging Service"
+* **Date:** 2025-11-17
+* **Team Members Present:** `@jonlongf`, `@trimedio`, `@liansia`; remote: `@al47`
+* **Roles:**
+    * Repo Admin: `@jonlongf`
+    * Dev Crew (Backend): `@trimedio`
+    * Process Lead: `@liansia`
+    * QA Crew: `@al47`
+* **Summary of Work:**
+We added the UserAction class to models.py and added logging logic to admin_edit_joke. The admin_panel also shows actions per the UserAction model.
+* **Evidence & Reflection:** We just built a `UserAction` table that logs what users do and when. As engineers, what are the **ethical** or **operational** questions we should be asking? For example, who "owns" this data? What happens when this table has a billion rows? Can a user request their history be deleted (e.g., "the right to be forgotten")?
+For ethical questions, we should be asking which actions are necessary to track and who should have access to the logs of these actions. For operational questions, we should ask which actions need to be tracked to ensure functionality of the application, and what the edge cases of this functionality are.

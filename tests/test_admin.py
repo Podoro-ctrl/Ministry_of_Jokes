@@ -1,5 +1,5 @@
 from moj import db
-from moj.models import User, Joke
+from moj.models import User, Joke, UserAction
 
 
 # Helper function to create users in the DB
@@ -57,6 +57,11 @@ def test_admin_can_edit_joke_route(client, app):
     with app.app_context():
         joke = Joke.query.get_or_404(joke_id)
     assert joke.body == 'Edited by admin'
+
+    log = UserAction.query.first()
+    assert log is not None
+    assert log.action_type == UserAction.ADMIN_EDIT_JOKE
+    assert log.details == "Testing admin powers"
 
 
 def test_user_cannot_use_admin_edit_route(client, app):

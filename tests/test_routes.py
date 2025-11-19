@@ -187,7 +187,7 @@ def test_my_activity_page(client, app):
     _login(client, user_a_id)
 
     # Attempt to access My Activity
-    resp = client.post(f"/my_activity"), follow_redirects=True)
+    resp = client.post(f"/my_activity", follow_redirects=True)
     assert resp.status_code == 200
 
     html = resp.get_data(as_text=True)

@@ -321,7 +321,7 @@ def admin_edit_user(user_id):
 
 
 @app.route('/my_activity')
-@login.required
+@login=required
 def my_activity():
     actions = UserAction.query.filter_by(
         user=current_user
@@ -330,6 +330,6 @@ def my_activity():
     return render_template(
         'my_activity.html',
         title='My Activity',
-        form=form,
-        user=user,
+        actions=actions,
+        user=current_user,
     )

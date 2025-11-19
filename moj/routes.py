@@ -318,3 +318,18 @@ def admin_edit_user(user_id):
         form=form,
         user=user,
     )
+
+
+@app.route('/my_activity')
+@login.required
+def my_activity():
+    actions = UserAction.query.filter_by(
+        user=current_user
+    ).order_by(UserAction.timestamp.desc()).all()
+
+    return render_template(
+        'my_activity.html',
+        title='My Activity',
+        form=form,
+        user=user,
+    )

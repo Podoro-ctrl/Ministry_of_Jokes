@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>My Activity: {{ user.username }}</h1>
+
+  {% for action in action %}
+    <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+      <p>
+        <span style="color: #888;">(on {{ action.timestamp.strftime('%Y-%m-%d') }})</span>
+      </p>
+
+      <p>{{ action.action_type }}</p>
+    </div>
+  {% else %}
+    <p>{{ user.username }} has not taken any actions yet.</p>
+  {% endfor %}
+{% endblock %}

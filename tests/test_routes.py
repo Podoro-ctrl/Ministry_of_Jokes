@@ -160,3 +160,37 @@ def test_cannot_delete_others_joke(client, app):
         still_there = Joke.query.get(joke_id)
         assert still_there is not None
         assert still_there.body == "do not delete"
+
+
+def test_my_activity_page(client, app):
+    """
+    GIVEN a logged-in user with two actions and another user with one action
+    WHEN the logged-in user GETs /my_activity
+    THEN the response is 200 OK and the page contains the 2 actions for the logged-in
+    user but NOT the action for the other user
+    """
+    with app.app_context():
+        user_a = User(username="dana", email="dana@example.com")
+        user_b = User(username="erin", email="erin@example.com")
+        db.session.add_all([user_a, user_b])
+        db.session.commit()
+        user_a_id = user_a.id
+        user_b_id = user_b.id  # capture before leaving the session
+
+        a_action1 = UserAction(user_id=user_a.id, action_type=LOGIN)
+        a_action2 = UserAction(user_id=user_a.id, action_type=EDIT_JOKE)
+        b_action1 = UserAction(user_id=user_b.id, action_type=LOGIN)
+        db.session.add(a_action1, a_action2, b_action1)
+        db.session.commit()
+
+    # Log in as user_a
+    _login(client, user_a_id)
+
+    # Attempt to access My Activity
+    resp = client.post(f"/my_activity"), follow_redirects=True)
+    assert resp.status_code == 200
+
+    html = resp.get_data(as_text=True)
+    assert LOGIN in html
+    assert EDIT_JOKE in html
+    assert html.count(LOGIN) == 1

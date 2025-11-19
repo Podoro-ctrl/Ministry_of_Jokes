@@ -176,9 +176,9 @@ def test_my_activity_page(client, app):
         db.session.commit()
         user_a_id = user_a.id
 
-        a_action1 = UserAction(user_id=user_a.id, action_type=LOGIN)
-        a_action2 = UserAction(user_id=user_a.id, action_type=EDIT_JOKE)
-        b_action1 = UserAction(user_id=user_b.id, action_type=LOGIN)
+        a_action1 = UserAction(user_id=user_a.id, action_type=UserAction.LOGIN)
+        a_action2 = UserAction(user_id=user_a.id, action_type=UserAction.CREATE_JOKE)
+        b_action1 = UserAction(user_id=user_b.id, action_type=UserAction.LOGIN)
         db.session.add(a_action1, a_action2, b_action1)
         db.session.commit()
 
@@ -186,10 +186,10 @@ def test_my_activity_page(client, app):
     _login(client, user_a_id)
 
     # Attempt to access My Activity
-    resp = client.post(f"/my_activity", follow_redirects=True)
+    resp = client.post("/my_activity", follow_redirects=True)
     assert resp.status_code == 200
 
     html = resp.get_data(as_text=True)
-    assert LOGIN in html
-    assert EDIT_JOKE in html
-    assert html.count(LOGIN) == 1
+    assert UserAction.LOGIN in html
+    assert UserAction.CREATE_JOKE in html
+    assert html.count(UserAction.LOGIN) == 1

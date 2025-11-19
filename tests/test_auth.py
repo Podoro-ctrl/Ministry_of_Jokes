@@ -1,4 +1,4 @@
-from moj.models import User
+from moj.models import User, UserAction
 from moj import db
 
 
@@ -118,3 +118,26 @@ def test_change_password(client, app):
         follow_redirects=True,
     )
     assert b"Home" in response.data or b"Your Jokes" in response.data
+
+
+def test_login_creates_log_entry(client, app):
+    """Ensure a login creates a UserAction audit record."""
+    with app.app_context():
+        user = User(username="loguser", email="log@example.com")
+        user.set_password("pw")
+        db.session.add(user)
+        db.session.commit()
+        user_id = user.id
+
+    response = client.post(
+        "/login",
+        data={"username": "loguser", "password": "pw"},
+        follow_redirects=True,
+    )
+    assert response.status_code == 200
+
+    with app.app_context():
+        actions = UserAction.query.all()
+        assert len(actions) == 1
+        assert actions[0].action_type == UserAction.LOGIN
+        assert actions[0].user_id == user_id

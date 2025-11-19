@@ -52,6 +52,12 @@ def login():
             flash('Invalid username or password')
             return redirect(url_for('login'))
         login_user(user, remember=form.remember_me.data)
+        new_action = UserAction(
+            user=current_user,
+            action_type=UserAction.LOGIN,  # This constant should already be there
+        )
+        db.session.add(new_action)
+        db.session.commit()
         return redirect(url_for('index'))
 
     return render_template('login.html', title='Sign In', form=form)  # Pass 'form'
@@ -145,6 +151,20 @@ def profile(username):
 
     # 3. Pass the user and their jokes to the template
     return render_template('profile.html', user=user, jokes=jokes)
+
+
+@app.route('/my_activity')
+@login_required
+def my_activity():
+    actions = UserAction.query.filter_by(
+        user=current_user
+    ).order_by(UserAction.timestamp.desc()).all()
+
+    return render_template(
+        'my_activity.html',
+        title='My Activity',
+        actions=actions,
+    )
 
 
 @app.route('/edit_joke/<int:joke_id>', methods=['GET', 'POST'])
@@ -284,6 +304,15 @@ def admin_edit_user(user_id):
         # Update role if it changed
         if user.role != form.role.data:
             user.role = form.role.data
+
+        new_action = UserAction(
+            user=current_user,
+            action_type=UserAction.ADMIN_EDIT_USER,
+            target_type="User",
+            target_id=user.id,
+            details=form.justification.data,
+        )
+        db.session.add(new_action)
 
         # Commit saves all changes (and any audit log you add later)
         db.session.commit()

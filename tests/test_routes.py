@@ -1,5 +1,5 @@
 from moj import db
-from moj.models import User, Joke
+from moj.models import User, Joke, UserAction
 
 
 def test_hello_world(client):
@@ -160,3 +160,36 @@ def test_cannot_delete_others_joke(client, app):
         still_there = Joke.query.get(joke_id)
         assert still_there is not None
         assert still_there.body == "do not delete"
+
+
+def test_my_activity_page(client, app):
+    """
+    GIVEN a logged-in user with two actions and another user with one action
+    WHEN the user visits /my_activity
+    THEN they see only their two actions and not the other user's entry.
+    """
+    with app.app_context():
+        user = User(username="wanda", email="wanda@example.com")
+        other = User(username="otto", email="otto@example.com")
+        db.session.add_all([user, other])
+        db.session.commit()
+
+        # Actions for the logged-in user
+        a1 = UserAction(user=user, action_type="First Action")
+        a2 = UserAction(user=user, action_type="Second Action")
+        # Action for another user
+        a3 = UserAction(user=other, action_type="Other Action")
+        db.session.add_all([a1, a2, a3])
+        db.session.commit()
+
+        user_id = user.id
+
+    _login(client, user_id)
+
+    resp = client.get("/my_activity")
+    assert resp.status_code == 200
+
+    body = resp.data
+    assert b"First Action" in body
+    assert b"Second Action" in body
+    assert b"Other Action" not in body

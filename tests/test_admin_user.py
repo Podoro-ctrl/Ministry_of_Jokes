@@ -1,7 +1,7 @@
 import pytest
 
 from moj import app, db
-from moj.models import User
+from moj.models import User, UserAction
 
 
 @pytest.fixture
@@ -71,6 +71,11 @@ def test_admin_can_edit_user_role(client):
     # Re-load from DB to verify change
     updated = User.query.get(target.id)
     assert updated.role == "admin"
+
+    actions = UserAction.query.all()
+    assert len(actions) == 1
+    assert actions[0].action_type == UserAction.ADMIN_EDIT_USER
+    assert actions[0].details == "Promoting for moderation duties"
 
 
 def test_user_cannot_edit_user_role(client):

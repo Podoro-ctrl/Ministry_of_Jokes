@@ -13,6 +13,7 @@
 
     <a href="{{ url_for('profile', username=current_user.username) }}">My Profile</a>
     <a href="{{ url_for('change_password') }}">Change Password</a>
+    <a href="{{ url_for('my_activity') }}">My Activity</a>
     <a href="{{ url_for('logout') }}">Logout</a>
     <span>(Logged in as: {{ current_user.username }})</span>
   {% endif %}

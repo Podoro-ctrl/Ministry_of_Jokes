@@ -76,6 +76,10 @@ class AdminUserForm(FlaskForm):
         validators=[DataRequired()],
     )
     force_reset = BooleanField('Require password reset on next login')
+    justification = TextAreaField(
+        'Justification',
+        validators=[DataRequired(), Length(min=5, max=256)]
+    )
     submit = SubmitField('Save')
 
 

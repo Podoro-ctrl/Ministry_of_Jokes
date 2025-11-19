@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>My Activity</h1>
+
+  {% if actions %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>When</th>
+          <th>Action</th>
+          <th>Target</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for action in actions %}
+          <tr>
+            <td>{{ action.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+            <td>{{ action.action_type }}</td>
+            <td>
+              {% if action.target_type %}
+                {{ action.target_type }}
+                {% if action.target_id %} (ID: {{ action.target_id }}){% endif %}
+              {% else %}
+                —
+              {% endif %}
+            </td>
+            <td>{{ action.details or '' }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>You don't have any recorded activity yet.</p>
+  {% endif %}
+{% endblock %}

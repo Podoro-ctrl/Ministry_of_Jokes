@@ -1,7 +1,7 @@
 import pytest
 
 from moj import app, db
-from moj.models import User
+from moj.models import User, UserAction
 
 
 @pytest.fixture
@@ -42,35 +42,32 @@ def _login(client, username, password):
 
 
 def test_admin_can_edit_user_role(client):
-    """GIVEN a regular user and a logged-in admin_user,
-       WHEN the admin_user POSTs to /admin/edit_user/<user_id> with a new role (and justification),
-       THEN response is 200 after redirect and the user's role changes in the DB.
-    """
     # Arrange
-    _create_user("admin", "admin@example.com", "pw", role="admin")
+    admin = _create_user("admin", "admin@example.com", "pw", role="admin")
     target = _create_user("alice", "alice@example.com", "pw", role="user")
 
-    # Log in as admin
     _login(client, "admin", "pw")
 
     # Act: admin promotes 'alice' to admin
     resp = client.post(
         f"/admin/edit_user/{target.id}",
-        data={
-            "role": "admin",
-            # Extra fields are ignored by WTForms if not present in the form
-            "justification": "Promoting for moderation duties",
-            "submit": "Save",
-        },
+        data={"role": "admin", "justification": "Promoting user", "submit": "Save"},
         follow_redirects=True,
     )
 
     # Assert: redirect landed on admin panel (200) and role updated
     assert resp.status_code == 200
-
-    # Re-load from DB to verify change
     updated = User.query.get(target.id)
     assert updated.role == "admin"
+
+    # Assert: a UserAction was created for this edit
+    action = UserAction.query.filter_by(
+        user_id=admin.id,               # the admin performing the action
+        target_id=target.id,
+        action_type=UserAction.ADMIN_EDIT_USER
+    ).first()
+
+    assert action is not None
 
 
 def test_user_cannot_edit_user_role(client):

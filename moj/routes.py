@@ -281,13 +281,20 @@ def admin_edit_user(user_id):
     form = AdminUserForm()
 
     if form.validate_on_submit():
-        # Update role if it changed
         if user.role != form.role.data:
             user.role = form.role.data
 
-        # Commit saves all changes (and any audit log you add later)
-        db.session.commit()
+            # Log admin action
+            new_action = UserAction(
+                user=current_user,
+                action_type=UserAction.ADMIN_EDIT_USER,
+                target_type="User",
+                target_id=user.id,
+                details=form.justification.data  # make sure your form has a justification field
+            )
+            db.session.add(new_action)
 
+        db.session.commit()
         flash(f"Updated {user.username}'s role to '{user.role}'.", 'success')
         return redirect(url_for('admin_panel'))
 
@@ -300,4 +307,19 @@ def admin_edit_user(user_id):
         title='Edit User (Admin)',
         form=form,
         user=user,
+    )
+
+
+@app.route('/my_activity')
+@login_required
+def my_activity():
+    """List the current user's activity (UserAction rows)."""
+    actions = UserAction.query.filter_by(
+        user=current_user
+    ).order_by(UserAction.timestamp.desc()).all()
+
+    return render_template(
+        'my_activity.html',
+        title='My Activity',
+        actions=actions,
     )

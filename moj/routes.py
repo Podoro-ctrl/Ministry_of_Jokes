@@ -320,7 +320,7 @@ def admin_edit_user(user_id):
     )
 
 
-@app.route('/my_activity')
+@app.route('/my_activity', method=['GET'])
 @login_required
 def my_activity():
     actions = UserAction.query.filter_by(

@@ -1,5 +1,5 @@
 from moj import db
-from moj.models import User, Joke
+from moj.models import User, Joke, UserAction
 
 
 def test_hello_world(client):
@@ -141,7 +141,7 @@ def test_cannot_delete_others_joke(client, app):
         user_b = User(username="erin", email="erin@example.com")
         db.session.add_all([user_a, user_b])
         db.session.commit()
-        user_b_id = user_b.id  # capture before leaving the session
+        user_b_id = user_b.id
 
         j = Joke(body="do not delete", author=user_a)
         db.session.add(j)
@@ -175,7 +175,6 @@ def test_my_activity_page(client, app):
         db.session.add_all([user_a, user_b])
         db.session.commit()
         user_a_id = user_a.id
-        user_b_id = user_b.id  # capture before leaving the session
 
         a_action1 = UserAction(user_id=user_a.id, action_type=LOGIN)
         a_action2 = UserAction(user_id=user_a.id, action_type=EDIT_JOKE)

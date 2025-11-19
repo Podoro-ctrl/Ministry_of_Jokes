@@ -321,7 +321,7 @@ def admin_edit_user(user_id):
 
 
 @app.route('/my_activity')
-@login=required
+@login_required
 def my_activity():
     actions = UserAction.query.filter_by(
         user=current_user

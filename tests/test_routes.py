@@ -169,18 +169,17 @@ def test_my_activity_page(client, app):
     THEN the response is 200 OK and the page contains the 2 actions for the logged-in
     user but NOT the action for the other user
     """
-    with app.app_context():
-        user_a = User(username="dana", email="dana@example.com")
-        user_b = User(username="erin", email="erin@example.com")
-        db.session.add_all([user_a, user_b])
-        db.session.commit()
-        user_a_id = user_a.id
+    user_a = User(username="dana", email="dana@example.com")
+    user_b = User(username="erin", email="erin@example.com")
+    db.session.add_all([user_a, user_b])
+    db.session.commit()
+    user_a_id = user_a.id
 
-        a_action1 = UserAction(user_id=user_a.id, action_type=UserAction.LOGIN)
-        a_action2 = UserAction(user_id=user_a.id, action_type=UserAction.CREATE_JOKE)
-        b_action1 = UserAction(user_id=user_b.id, action_type=UserAction.LOGIN)
-        db.session.add_all([a_action1, a_action2, b_action1])
-        db.session.commit()
+    a_action1 = UserAction(user_id=user_a.id, action_type=UserAction.LOGIN)
+    a_action2 = UserAction(user_id=user_a.id, action_type=UserAction.CREATE_JOKE)
+    b_action1 = UserAction(user_id=user_b.id, action_type=UserAction.LOGIN)
+    db.session.add_all([a_action1, a_action2, b_action1])
+    db.session.commit()
 
     # Log in as user_a
     _login(client, user_a_id)

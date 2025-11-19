@@ -179,7 +179,7 @@ def test_my_activity_page(client, app):
         a_action1 = UserAction(user_id=user_a.id, action_type=UserAction.LOGIN)
         a_action2 = UserAction(user_id=user_a.id, action_type=UserAction.CREATE_JOKE)
         b_action1 = UserAction(user_id=user_b.id, action_type=UserAction.LOGIN)
-        db.session.add(a_action1, a_action2, b_action1)
+        db.session.add_all([a_action1, a_action2, b_action1])
         db.session.commit()
 
     # Log in as user_a

@@ -208,3 +208,14 @@ We added a feature '/profile/<username>' to show a user's profile page with thei
 We added the UserAction class to models.py and added logging logic to admin_edit_joke. The admin_panel also shows actions per the UserAction model.
 * **Evidence & Reflection:** We just built a `UserAction` table that logs what users do and when. As engineers, what are the **ethical** or **operational** questions we should be asking? For example, who "owns" this data? What happens when this table has a billion rows? Can a user request their history be deleted (e.g., "the right to be forgotten")?
 For ethical questions, we should be asking which actions are necessary to track and who should have access to the logs of these actions. For operational questions, we should ask which actions need to be tracked to ensure functionality of the application, and what the edge cases of this functionality are.
+
+#### HW 9 (A14): The Full-Stack Logger
+* **Date:** 2025-11-19
+* **Chosen PR:** https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/50
+* **Justification:** Siang's attempt passed all the tests and included thorough testing and documentation.
+* **Individual Contributions:**
+    * **`@jonlongf`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/46
+    * **`@liansia`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/49
+    * **`@al47`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/48
+    * **'@trimedio`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/47
+* **Reflection:** For this assignment we used the UserAction class to implement several features for logging. The most difficult part was creating accurate tests.

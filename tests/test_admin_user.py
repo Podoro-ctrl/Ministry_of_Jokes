@@ -49,7 +49,7 @@ def test_login_creates_log_entry(client):
     """
     # Arrange: Create a test user
     user = _create_user("alice", "alice@example.com", "password123")
-    
+
     # Verify no login actions exist yet
     initial_count = UserAction.query.filter_by(
         action_type=UserAction.LOGIN
@@ -74,7 +74,7 @@ def test_login_creates_log_entry(client):
     login_action = UserAction.query.filter_by(
         action_type=UserAction.LOGIN
     ).first()
-    
+
     assert login_action is not None, "UserAction should have been created"
     assert login_action.user_id == user.id, "Action should be linked to the correct user"
     assert login_action.action_type == UserAction.LOGIN, "Action type should be LOGIN"
@@ -118,7 +118,7 @@ def test_admin_can_edit_user_role(client):
     action = UserAction.query.filter_by(
         action_type=UserAction.ADMIN_EDIT_USER
     ).first()
-    
+
     assert action is not None, "UserAction should have been created"
     assert action.user_id == admin_user.id, "Action should be attributed to the admin"
     assert action.target_type == "User", "Target type should be 'User'"
@@ -152,6 +152,6 @@ def test_user_cannot_edit_user_role(client):
 
     # Verify no UserAction was created (since the request was forbidden)
     action_count = UserAction.query.filter_by(
-        action_type = UserAction.ADMIN_EDIT_USER
+        action_type=UserAction.ADMIN_EDIT_USER
     ).count()
     assert action_count == 0, "No UserAction should be created for forbidden requests"

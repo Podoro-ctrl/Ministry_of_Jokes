@@ -208,3 +208,15 @@ We added a feature '/profile/<username>' to show a user's profile page with thei
 We added the UserAction class to models.py and added logging logic to admin_edit_joke. The admin_panel also shows actions per the UserAction model.
 * **Evidence & Reflection:** We just built a `UserAction` table that logs what users do and when. As engineers, what are the **ethical** or **operational** questions we should be asking? For example, who "owns" this data? What happens when this table has a billion rows? Can a user request their history be deleted (e.g., "the right to be forgotten")?
 For ethical questions, we should be asking which actions are necessary to track and who should have access to the logs of these actions. For operational questions, we should ask which actions need to be tracked to ensure functionality of the application, and what the edge cases of this functionality are.
+
+
+#### ICE 14: "Paying Our Debt" (Security Refactor & Testing)
+* **Date:** 2025-11-19
+* **Team Members Present:** `@jonlongf`, `@trimedio`, `@liansia`, @`al47`
+* **Roles:**
+    * Repo Admin: `@jonlongf`
+    * Process Lead: `@liansia`
+    * QA Crew: `@trimedio`, '@al47`
+* **Summary of Work:** We refactored config.py to load a secret key and protect our app from XSS. 
+* **Evidence & Reflection:** We just proved our app is "secure by default" against XSS. Why is it still important to write this test? What does the test protect us from in the future? 
+This test helps ensure that future changes to the code don't result in new issues with XSS.

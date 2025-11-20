@@ -19,7 +19,7 @@ def logged_in_user(client, app):
 def test_xss_attack_is_escaped(client, app, logged_in_user):
     # WHEN: They post a joke with a <script> tag
     # (Update '/create_joke' if your route is named differently)
-    client.post('/create_joke', data={
+    client.post('/submit_joke', data={
         'body': 'A joke with <script>alert(1)</script> tag'
     }, follow_redirects=True)
 

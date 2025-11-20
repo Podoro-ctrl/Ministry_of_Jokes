@@ -1,32 +1,32 @@
 {% extends "base.html" %}
+
 {% block content %}
-  <div class="container mt-4">
-    <h1>Admin: Edit User {{ user.username }}</h1>
-    <p class="text-muted">Use this form to change user role or administrative settings.</p>
-    <hr>
+<h1>Edit User (Admin)</h1>
+<p>Editing user: <strong>{{ user.username }}</strong> ({{ user.email }})</p>
 
-    <form method="POST">
-      {{ form.hidden_tag() }}
-
-      <div class="form-group mb-3">
-        {{ form.role.label(class="form-label") }}
-        {{ form.role(class="form-select") }}
+<form method="POST" novalidate>
+    {{ form.hidden_tag() }}
+    
+    <p>
+        {{ form.role.label }}<br>
+        {{ form.role(size=32) }}
         {% for error in form.role.errors %}
-          <div class="text-danger">{{ error }}</div>
+        <span style="color: red;">[{{ error }}]</span>
         {% endfor %}
-      </div>
+    </p>
+    
+    <p>
+        {{ form.justification.label }}<br>
+        {{ form.justification(rows=4, cols=50) }}
+        {% for error in form.justification.errors %}
+        <span style="color: red;">[{{ error }}]</span>
+        {% endfor %}
+        <br>
+        <small>Explain why you are making this change (required for audit trail).</small>
+    </p>
+    
+    <p>{{ form.submit() }}</p>
+</form>
 
-      {% if form.force_reset %}
-      <div class="form-check mb-3">
-        {{ form.force_reset(class="form-check-input") }}
-        {{ form.force_reset.label(class="form-check-label") }}
-      </div>
-      {% endif %}
-
-      <div class="d-flex gap-2">
-        {{ form.submit(class="btn btn-primary") }}
-        <a href="{{ url_for('admin_panel') }}" class="btn btn-secondary">Cancel</a>
-      </div>
-    </form>
-  </div>
+<p><a href="{{ url_for('admin_panel') }}">Back to Admin Panel</a></p>
 {% endblock %}

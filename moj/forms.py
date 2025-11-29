@@ -69,11 +69,18 @@ class AdminJokeForm(JokeForm):
 
 
 class AdminUserForm(FlaskForm):
-    """Admin-only form with extra attributes for user management."""
+    """Form for admins to edit user attributes."""
     role = SelectField(
         'Role',
         choices=[('user', 'User'), ('admin', 'Admin')],
-        validators=[DataRequired()],
+        validators=[DataRequired()]
+    )
+    justification = TextAreaField(
+        'Justification',
+        validators=[
+            DataRequired(),
+            Length(min=10, max=256, message="Justification must be between 10 and 256 characters.")
+        ]
     )
     justification = TextAreaField(
         'Admin Justification',

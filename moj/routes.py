@@ -58,6 +58,15 @@ def login():
         )
         db.session.add(new_action)
         db.session.commit()
+
+        # 2. LOG THE USER LOGIN (Core Task 2)
+        new_action = UserAction(
+            user=current_user,
+            action_type=UserAction.LOGIN  # Use the constant
+        )
+        db.session.add(new_action)
+        db.session.commit()
+
         return redirect(url_for('index'))
 
     return render_template('login.html', title='Sign In', form=form)  # Pass 'form'
@@ -278,10 +287,6 @@ def admin_edit_joke(joke_id):
 @admin_required
 def admin_edit_user(user_id):
     """Admin can edit user attributes like role."""
-    # Manual RBAC check
-    if current_user.role != 'admin':
-        abort(403)
-
     # Query for the user being edited (404 if missing)
     user = User.query.get_or_404(user_id)
 
@@ -303,9 +308,20 @@ def admin_edit_user(user_id):
         db.session.add(new_action)
 
         # Commit saves all changes (and any audit log you add later)
+        # 3. LOG THE ADMIN ACTION (Core Task 1)
+        new_action = UserAction(
+            user=current_user,
+            action_type=UserAction.ADMIN_EDIT_USER,  # Use the constant!
+            target_type="User",
+            target_id=user.id,
+            details=form.justification.data  # Save the justification!
+        )
+        db.session.add(new_action)
+
+        # Commit saves all changes (user role update + audit log)
         db.session.commit()
 
-        flash(f"Updated {user.username}'s role to '{user.role}'.", 'success')
+        flash(f"Updated {user.username}'s role to '{user.role}'. Action logged.", 'success')
         return redirect(url_for('admin_panel'))
 
     elif request.method == 'GET':
@@ -317,4 +333,20 @@ def admin_edit_user(user_id):
         title='Edit User (Admin)',
         form=form,
         user=user,
+    )
+
+
+@app.route('/my_activity')
+@login_required
+def my_activity():
+    """Display the current user's activity log."""
+    # Query for all actions by the current user, most recent first
+    actions = UserAction.query.filter_by(
+        user=current_user
+    ).order_by(UserAction.timestamp.desc()).all()
+
+    return render_template(
+        'my_activity.html',
+        title='My Activity',
+        actions=actions
     )

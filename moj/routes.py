@@ -52,6 +52,12 @@ def login():
             flash('Invalid username or password')
             return redirect(url_for('login'))
         login_user(user, remember=form.remember_me.data)
+        new_action = UserAction(
+            user=current_user,
+            action_type=UserAction.LOGIN
+        )
+        db.session.add(new_action)
+        db.session.commit()
 
         # 2. LOG THE USER LOGIN (Core Task 2)
         new_action = UserAction(
@@ -278,7 +284,7 @@ def admin_edit_joke(joke_id):
 
 @app.route('/admin/edit_user/<int:user_id>', methods=['GET', 'POST'])
 @login_required
-@admin_required  # Add this decorator for consistency
+@admin_required
 def admin_edit_user(user_id):
     """Admin can edit user attributes like role."""
     # Query for the user being edited (404 if missing)
@@ -291,6 +297,17 @@ def admin_edit_user(user_id):
         if user.role != form.role.data:
             user.role = form.role.data
 
+        new_action = UserAction(
+            user=current_user,
+            action_type=UserAction.ADMIN_EDIT_USER,
+            target_type="User",
+            target_id=user.id,
+            details=form.justification.data
+        )
+
+        db.session.add(new_action)
+
+        # Commit saves all changes (and any audit log you add later)
         # 3. LOG THE ADMIN ACTION (Core Task 1)
         new_action = UserAction(
             user=current_user,

@@ -1,4 +1,4 @@
-from moj.models import User
+from moj.models import User, UserAction
 from moj import db
 
 
@@ -118,3 +118,41 @@ def test_change_password(client, app):
         follow_redirects=True,
     )
     assert b"Home" in response.data or b"Your Jokes" in response.data
+
+
+def test_login_creates_log_entry(client):
+    '''
+    GIVEN: a valid user in the database
+    WHEN: the client posts to /login with the correct credentials
+    THEN: a new UserAction row is created in the database with the a
+    ction_type=UserAction.LOGIN and linked to that user
+    '''
+    # Create a new user and log them in.
+    client.post(
+        "/register",
+        data={
+            "username": "testuser",
+            "email": "test@example.com",
+            "password": "password",
+            "password2": "password",
+        },
+        follow_redirects=True,
+    )
+
+    client.post(
+        "/login",
+        data={"username": "testuser", "password": "password"},
+        follow_redirects=True,
+    )
+
+    user = User.query.filter_by(username="testuser").first()
+
+    action = UserAction.query.filter_by(
+        action_type=UserAction.LOGIN,
+        user_id=user.id,
+    ).first()
+
+    db.session.commit()
+
+    assert action is not None
+    assert action.user_id == user.id

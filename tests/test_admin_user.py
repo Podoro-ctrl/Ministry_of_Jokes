@@ -112,7 +112,11 @@ def test_admin_can_edit_user_role(client):
 
     # Re-load from DB to verify change
     updated = User.query.get(target.id)
+    action = UserAction.query.filter_by(
+        action_type=UserAction.ADMIN_EDIT_USER,
+    ).first()
     assert updated.role == "admin"
+    assert action.details == "Promoting for moderation duties"
 
     # NEW: Verify that a UserAction was created
     action = UserAction.query.filter_by(

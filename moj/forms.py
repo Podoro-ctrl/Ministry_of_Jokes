@@ -82,6 +82,11 @@ class AdminUserForm(FlaskForm):
             Length(min=10, max=256, message="Justification must be between 10 and 256 characters.")
         ]
     )
+    justification = TextAreaField(
+        'Admin Justification',
+        validators=[DataRequired(), Length(min=5, max=256)],
+    )
+    force_reset = BooleanField('Require password reset on next login')
     submit = SubmitField('Save')
 
 

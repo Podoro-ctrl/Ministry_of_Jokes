@@ -7,14 +7,14 @@
 
 **The Forward-Thinking:** However, the trade-offs include greater operational complexity, increased difficulty when running locally with full behavior, and vendor lock-in.
 
-***FACTOR ??? (???)*** `@al47`
-**The Rule:**
+***FACTOR V (Build,Release,Run)*** `@al47`
+**The Rule:** This rule states that the build, release, and run stages must be strictly separated.Builds should produce an immutable artifact, releases should combine that artifact with config, and the running application must never modify its own code.
 
-**The "Good Violation:**
+**The "Good Violation:** An example of a good violation is when the artifact is constantly learning (i.e machine learning). Instead of going through the CI/CD pipeline for every small model update, the application can download new models at runtime.
 
-**The Rationale:**
+**The Rationale:** For many modern applications such as machine learning, live service, etc, separating the build, release, and run stages can be impractical
 
-**The Forward:**
+**The Forward:** To follow the 12 factor alignment, we can keep a registry of the runtime changes. These can then later be used for reference to startups, clean builds, etc.
 
 ***FACTOR ??? (???)*** `@liansia`
 **The Rule:**

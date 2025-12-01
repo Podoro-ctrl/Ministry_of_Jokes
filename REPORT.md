@@ -1,5 +1,4 @@
-*** FACTOR XI (LOGS) ***
-*** `@jonlongf` ***
+***FACTOR XI (LOGS)*** `@jonlongf`
 **The Rule:** This  rule treats logs as event streams. Logs cannot be written to a file; they should only be written to stdout or stderr. Violations of Rule XI might include writing logs to local files, doing in-process log batching, or embedding log management within the app itself.
 
 **The "Good Violation:** An instance where a violation of Rule XI might be appropriate is when using an extremely high-volume system where stdout is the bottleneck. 
@@ -8,8 +7,7 @@
 
 **The Forward-Thinking:** However, the trade-offs include greater operational complexity, increased difficulty when running locally with full behavior, and vendor lock-in.
 
-*** FACTOR ??? (???) ***
-*** `@al47` ***
+***FACTOR ??? (???)*** `@al47`
 **The Rule:**
 
 **The "Good Violation:**
@@ -18,8 +16,7 @@
 
 **The Forward:**
 
-*** FACTOR ??? (???) ***
-*** `@liansia` ***
+***FACTOR ??? (???)*** `@liansia`
 **The Rule:**
 
 **The "Good Violation:**
@@ -28,8 +25,7 @@
 
 **The Forward:**
 
-*** FACTOR ??? (???) ***
-*** `@trimedio` ***
+***FACTOR ??? (???)*** `@trimedio`
 **The Rule:**
 
 **The "Good Violation:**

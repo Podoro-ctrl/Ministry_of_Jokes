@@ -230,3 +230,14 @@ This test helps ensure that future changes to the code don't result in new issue
     * **`@al47`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/48
     * **'@trimedio`**: https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/47
 * **Reflection:** For this assignment we used the UserAction class to implement several features for logging. The most difficult part was creating accurate tests.
+
+#### HW 10 : Pragmatic Engineering (A 15-Factor App Analysis)
+* **Date:** 2025-12-01
+* **Team Members Present:** `@jonlongf`, `@trimedio`, `@liansia`, `@al47`
+* **Link to Final Report:** https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/blob/hw7-12factor-report/REPORT.md
+* **Assigned Rules:**
+    * `@jonlongf`: Factor XI (Logs)
+    * `@al47`: Factor V (Build, Release, Run)
+    * `@liansia`: Factor 
+    * `@trimedio`: Factor 
+* **Summary of Work:** As a team, we analyzed the 12 Factor App methodology from a pragmatic engineering perspective. Each member selected one factor and researched real world scenarios where intentionally breaking the rule is the right design choice.

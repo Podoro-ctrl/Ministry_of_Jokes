@@ -27,11 +27,13 @@
 
 **The Forward:** You can keep this approach flexible by documenting these system-level tools as explicit requirements, validating them at startup, routing usage through a small abstraction layer, and versioning the base image so it’s easy to later move those tools into app-level dependencies or separate services when scaling or portability demands it.
 
-***FACTOR ??? (???)*** `@trimedio`
-**The Rule:**
+***FACTOR X (DEV/PROD PARITY)*** `@trimedio`
+**The Rule:** This rule says development, staging, and production should be as similar as possible. Code, dependencies, and services should match so the app behaves the same in each environment.
 
-**The "Good Violation:**
+**The "Good Violation:** A small internal web app for a student team uses SQLite in development and testing, but production runs on a managed Postgres database in the cloud. Developers never run Postgres locally.
 
-**The Rationale:**
+**The Rationale:** Using SQLite in dev is much easier for this team. It avoids installing Docker or a local Postgres instance and keeps setup very simple for new members. The team can clone the repo, run the app, and start building features without fighting environment issues.
 
-**The Forward:**
+**The Tradeoff:** The team accepts that some bugs will only show up in production: differences in SQL syntax, indexing behavior, transaction semantics, or performance characteristics between SQLite and Postgres. They also lose the chance to practice realistic debugging and migration workflows in dev, and they risk subtle data issues when features depend on Postgres-specific behavior.
+
+**The Forward:** However, the trade-offs are that some database bugs and performance issues will only appear in production because SQLite and Postgres behave differently. To stay flexible, the team uses an ORM and stores database settings in environment variables. Later, if the app grows or becomes more important, they can switch dev to Postgres (for example with docker-compose) by only changing config, not the main application code.

@@ -16,7 +16,7 @@
 
 **The Forward:** To follow the 12 factor alignment, we can keep a registry of the runtime changes. These can then later be used for reference to startups, clean builds, etc.
 
-***FACTOR ??? (???)*** `@liansia`
+***FACTOR II (Dependencies)*** `@liansia`
 **The Rule:** This rule says that an application should explicitly declare all its dependencies and run them in an isolated environment, never relying on undeclared, global system libraries or tools.
 
 **The "Good Violation:** An example is when you have multiple services that all need heavy native tools like ffmpeg or ImageMagick for media processing. Instead of bundling these tools inside every app/container, you install them once in a shared base image or VM and let all apps assume “ffmpeg is available on this platform.”

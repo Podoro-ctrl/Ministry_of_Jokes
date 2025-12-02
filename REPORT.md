@@ -17,13 +17,15 @@
 **The Forward:** To follow the 12 factor alignment, we can keep a registry of the runtime changes. These can then later be used for reference to startups, clean builds, etc.
 
 ***FACTOR ??? (???)*** `@liansia`
-**The Rule:**
+**The Rule:** This rule says that an application should explicitly declare all its dependencies and run them in an isolated environment, never relying on undeclared, global system libraries or tools.
 
-**The "Good Violation:**
+**The "Good Violation:** An example is when you have multiple services that all need heavy native tools like ffmpeg or ImageMagick for media processing. Instead of bundling these tools inside every app/container, you install them once in a shared base image or VM and let all apps assume “ffmpeg is available on this platform.”
 
-**The Rationale:**
+**The Rationale:** This is pragmatic because it reduces image size, speeds up builds and deployments, and lets operations teams patch or upgrade the tools in one central place instead of across many services.
 
-**The Forward:**
+**The Trade-off:** The team accepts hidden coupling to the platform, weaker reproducibility, and reduced portability, since a change to the shared environment can unexpectedly affect many applications and is harder to recreate elsewhere.
+
+**The Forward:** You can keep this approach flexible by documenting these system-level tools as explicit requirements, validating them at startup, routing usage through a small abstraction layer, and versioning the base image so it’s easy to later move those tools into app-level dependencies or separate services when scaling or portability demands it.
 
 ***FACTOR ??? (???)*** `@trimedio`
 **The Rule:**

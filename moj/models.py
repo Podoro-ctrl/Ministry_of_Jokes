@@ -18,7 +18,7 @@ class User(UserMixin, db.Model):
     email = db.Column(db.String(120), index=True, unique=True, nullable=False)
 
     # New columns from Lecture 5
-    password_hash = db.Column(db.String(128))
+    password_hash = db.Column(db.String(256))
     role = db.Column(db.String(10), index=True, default='user')
 
     jokes = db.relationship('Joke', backref='author', lazy='dynamic')

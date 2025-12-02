@@ -238,6 +238,6 @@ This test helps ensure that future changes to the code don't result in new issue
 * **Assigned Rules:**
     * `@jonlongf`: Factor XI (Logs)
     * `@al47`: Factor V (Build, Release, Run)
-    * `@liansia`: Factor 
-    * `@trimedio`: Factor 
+    * `@liansia`: FACTOR II (Dependencies)
+    * `@trimedio`: Factor X (DEV/PROD PARITY) 
 * **Summary of Work:** As a team, we analyzed the 12 Factor App methodology from a pragmatic engineering perspective. Each member selected one factor and researched real world scenarios where intentionally breaking the rule is the right design choice.

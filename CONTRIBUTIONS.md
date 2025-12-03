@@ -211,11 +211,11 @@ For ethical questions, we should be asking which actions are necessary to track 
 
 #### ICE 14: "Paying Our Debt" (Security Refactor & Testing)
 * **Date:** 2025-11-19
-* **Team Members Present:** `@jonlongf`, `@trimedio`, `@liansia`, @`al47`
+* **Team Members Present:** `@jonlongf`, `@trimedio`, `@liansia`, `@al47`
 * **Roles:**
     * Repo Admin: `@jonlongf`
     * Process Lead: `@liansia`
-    * QA Crew: `@trimedio`, '@al47`
+    * QA Crew: `@trimedio`, `@al47`
 * **Summary of Work:** We refactored config.py to load a secret key and protect our app from XSS. 
 * **Evidence & Reflection:** We just proved our app is "secure by default" against XSS. Why is it still important to write this test? What does the test protect us from in the future? 
 This test helps ensure that future changes to the code don't result in new issues with XSS.
@@ -241,3 +241,17 @@ This test helps ensure that future changes to the code don't result in new issue
     * `@liansia`: FACTOR II (Dependencies)
     * `@trimedio`: Factor X (DEV/PROD PARITY) 
 * **Summary of Work:** As a team, we analyzed the 12 Factor App methodology from a pragmatic engineering perspective. Each member selected one factor and researched real world scenarios where intentionally breaking the rule is the right design choice.
+
+#### ICE 15: “Shipping Containers”
+* **Date:** 2025-12-01
+* **Team Members Present:** `@jonlongf`, `@al47`, `@liansia`, `@trimedio`
+* **Roles:**
+    * Repo Admin: `@al47`
+    * Dev Crew : `@jonlongf`
+    * Process Lead : `@trimedio`
+    * QA Crew: `@liansia`
+* **Summary of Work:**  
+  As a team, we containerized the MoJ application using Docker and replaced SQLite with PostgreSQL.  
+  We created the Dockerfile, docker-compose.yml, configured environment variables, ran migrations inside the container, and verified persistent data storage using Docker volumes.
+* **Evidence:**
+    In evidence folder.

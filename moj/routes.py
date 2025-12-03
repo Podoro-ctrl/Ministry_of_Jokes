@@ -31,7 +31,7 @@ def index():
 @app.route('/submit_joke', methods=['GET', 'POST'])
 @login_required
 def submit_joke():
-    form form = JokeForm()
+    form = JokeForm()
     if form.validate_on_submit():
         # 1. Call the AI Service
         ai_url = app.config['AI_SERVICE_URL']

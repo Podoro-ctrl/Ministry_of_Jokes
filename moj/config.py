@@ -15,5 +15,4 @@ class Config:
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
-    # Default to localhost for local testing. Override in production with environment variable.
-    AI_SERVICE_URL = os.environ.get('AI_SERVICE_URL') or 'http://localhost:5001'
+    AI_SERVICE_URL = os.environ.get('AI_SERVICE_URL')

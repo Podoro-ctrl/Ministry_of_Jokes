@@ -40,9 +40,9 @@ def submit_joke():
             response = requests.post(
                 f"{ai_url}/rate_joke",
                 json={'body': form.body.data},
-                timeout=2 # Don't hang forever!
+                timeout=2  # Don't hang forever!
             )
-            data = response.json() # e.g. {'rating': 'Dad Joke', 'score': 2}
+            data = response.json()  # e.g. {'rating': 'Dad Joke', 'score': 2}
 
             # 2. Just Flash it (for now)
             flash(f"AI Analysis: {data.get('rating')} (Score: {data.get('score')})", "info")

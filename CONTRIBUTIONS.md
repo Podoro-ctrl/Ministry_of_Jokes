@@ -255,3 +255,14 @@ This test helps ensure that future changes to the code don't result in new issue
   We created the Dockerfile, docker-compose.yml, configured environment variables, ran migrations inside the container, and verified persistent data storage using Docker volumes.
 * **Evidence:**
     In evidence folder.
+
+#### ICE 16: "The AI Rater"
+* **Date:** 2025-12-03
+* **Roles:**
+    * Repo Admin: `@al47`
+    * Dev Crew : `@jonlongf`
+    * Process Lead : `@trimedio`
+    * QA Crew: `@liansia`
+* **Summary:** Added the 'ai-service' container to our stack. Updated routes.py to send new jokes to the AI service via HTTP POST. Successfully verified that the AI returns a rating flash message.
+* **Evidence:**
+    * Screenshot of the "AI Analysis" flash message on the website.

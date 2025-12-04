@@ -12,6 +12,8 @@ from moj.forms import (
     AdminUserForm,
     RatingForm,
 )
+import requests
+import os
 
 
 @app.route('/')
@@ -30,6 +32,28 @@ def index():
 @login_required
 def submit_joke():
     form = JokeForm()
+    if form.validate_on_submit():
+        # 1. Call the AI Service
+        ai_url = app.config['AI_SERVICE_URL']
+        try:
+            # Send the joke text to the AI
+            response = requests.post(
+                f"{ai_url}/rate_joke",
+                json={'body': form.body.data},
+                timeout=2  # Don't hang forever!
+            )
+            data = response.json()  # e.g. {'rating': 'Dad Joke', 'score': 2}
+
+            # 2. Just Flash it (for now)
+            flash(f"AI Analysis: {data.get('rating')} (Score: {data.get('score')})", "info")
+
+        except requests.exceptions.RequestException:
+            flash("AI Service invalid or down.", "warning")
+
+        # 3. Standard Save Logic (Unchanged)
+        joke = Joke(body=form.body.data, author=current_user)
+        db.session.add(joke)
+        # ... (commit and redirect)= JokeForm()
     if form.validate_on_submit():
         joke = Joke(body=form.body.data, author=current_user)
         db.session.add(joke)

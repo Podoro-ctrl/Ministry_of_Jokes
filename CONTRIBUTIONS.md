@@ -266,3 +266,9 @@ This test helps ensure that future changes to the code don't result in new issue
 * **Summary:** Added the 'ai-service' container to our stack. Updated routes.py to send new jokes to the AI service via HTTP POST. Successfully verified that the AI returns a rating flash message.
 * **Evidence:**
     * Screenshot of the "AI Analysis" flash message on the website.
+
+    #### HW 10 (A15): The Deployment Spec
+* **Date:** 2025-12-05
+* **Chosen PR:** https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/56
+* **Justification:** It implemented all required features and included thorough documentation.
+* **Reflection:** We added a script (`boot.sh`) to run migrations automatically. We couldn't run docker-compose exec web flask db upgrade because it needed to be done each time which is a lot of work. hat is why we creat boot.sh to automate the process.

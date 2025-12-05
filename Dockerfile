@@ -14,3 +14,8 @@ EXPOSE 5000
 
 # Command to run the app (listening on all interfaces)
 CMD ["flask", "run", "--host=0.0.0.0"]
+
+COPY boot.sh .
+RUN chmod +x boot.sh
+
+CMD ["./boot.sh"]

@@ -14,7 +14,8 @@ services:
       # NEW: Tell Flask where the AI lives (by service name!)
       - AI_SERVICE_URL=http://ai-service:5002
     depends_on:
-      - db
+      - db:
+          condition: service_healthy
       - ai-service
 
   db:
@@ -25,6 +26,12 @@ services:
       - POSTGRES_DB=${POSTGRES_DB}
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moj"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
 
   ai-service:
     build: ./ai-service

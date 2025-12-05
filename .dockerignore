@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+.git/
+.env
+*.db
+
+COPY boot.sh .
+RUN chmod +x boot.sh
+
+CMD ["./boot.sh"]

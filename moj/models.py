@@ -43,6 +43,8 @@ class Joke(db.Model):
         default=datetime.datetime.utcnow
     )
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
+    ai_rating = db.Column(db.String(30), nullable=True)
+    ai_score = db.Column(db.Integer, nullable=True)
 
     ratings = db.relationship('Rating', backref='joke', lazy='dynamic')
 

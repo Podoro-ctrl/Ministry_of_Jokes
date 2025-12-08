@@ -1,5 +1,5 @@
 from moj import app, db
-from flask import render_template, redirect, url_for, request, flash, abort
+from flask import render_template, redirect, url_for, request, flash, abort, jsonify
 from flask_login import login_user, logout_user, current_user, login_required
 from moj.decorators import admin_required, author_required
 from moj.models import User, Joke, Rating, UserAction
@@ -57,13 +57,13 @@ def submit_joke():
                 ai_data = api_resp.json()
                 ai_rating = ai_data.get('rating')
                 ai_score = ai_data.get('score')
-    
+
             # 3. Create the Joke object
             joke = Joke(
                 body=form.body.data,
                 author=current_user,
-                ai_rating=ai_rating, # <-- New Field
-                ai_score=ai_score    # <-- New Field
+                ai_rating=ai_rating,  # <-- New Field
+                ai_score=ai_score     # <-- New Field
             )
             db.session.add(joke)
         except requests.exceptions.RequestException:
@@ -393,3 +393,21 @@ def my_activity():
         title='My Activity',
         actions=actions
     )
+
+
+@app.route('/api/jokes', methods=['GET'])
+def api_jokes():
+    jokes = Joke.query.order_by(Joke.timestamp.desc()).all()
+
+    jokes_list = []
+    for joke in jokes:
+        jokes_list.append({
+            'id': joke.id,
+            'body': joke.body,
+            'timestamp': joke.timestamp.isoformat() if joke.timestamp else None,
+            'author_username': joke.author.username,
+            'ai_rating': joke.ai_rating
+            # NOTE: Only expose data you want the public to see!
+        })
+
+    return jsonify({'jokes': jokes_list, 'count': len(jokes_list)})

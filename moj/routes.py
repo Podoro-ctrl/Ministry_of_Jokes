@@ -58,24 +58,6 @@ def submit_joke():
             else:
                 flash("AI Service returned an error.", "warning")
 
-            # 1. Initialize variables with safe defaults (None)
-            ai_rating = None
-            ai_score = None
-
-            # 2. Assign if API call was successful
-            if api_resp.status_code == 200:
-                ai_data = api_resp.json()
-                ai_rating = ai_data.get('rating')
-                ai_score = ai_data.get('score')
-
-            # 3. Create the Joke object
-            joke = Joke(
-                body=form.body.data,
-                author=current_user,
-                ai_rating=ai_rating,  # <-- New Field
-                ai_score=ai_score     # <-- New Field
-            )
-            db.session.add(joke)
         except requests.exceptions.RequestException:
             flash("AI Service unavailable. Joke saved without AI rating.", "warning")
 

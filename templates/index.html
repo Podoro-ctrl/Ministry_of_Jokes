@@ -24,8 +24,13 @@
  {% elif current_user.role == 'admin' %}
      <a href="{{ url_for('admin_edit_joke', joke_id=joke.id) }}">📝</a>
  {% endif %}
+     </p>
+      <p>
+        {{ joke.body }}
+        {% if joke.ai_rating %}
+          <span class="badge bg-secondary">{{ joke.ai_rating }}</span>
+        {% endif %}
       </p>
-      <p>{{ joke.body }}</p>
     </div>
   {% else %}
     <p>No jokes yet! Be the first to submit one.</p>

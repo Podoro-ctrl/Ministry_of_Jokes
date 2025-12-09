@@ -33,32 +33,41 @@ def index():
 def submit_joke():
     form = JokeForm()
     if form.validate_on_submit():
-        # 1. Call the AI Service
-        ai_url = app.config['AI_SERVICE_URL']
-        try:
-            # Send the joke text to the AI
-            response = requests.post(
-                f"{ai_url}/rate_joke",
-                json={'body': form.body.data},
-                timeout=2  # Don't hang forever!
-            )
-            data = response.json()  # e.g. {'rating': 'Dad Joke', 'score': 2}
+        ai_rating = None
+        ai_score = None
 
-            # 2. Just Flash it (for now)
-            flash(f"AI Analysis: {data.get('rating')} (Score: {data.get('score')})", "info")
+        # 1) Try the AI service, but don't fail the request if it errors
+        ai_url = app.config.get('AI_SERVICE_URL')
+        if ai_url:
+            try:
+                api_resp = requests.post(
+                    f"{ai_url}/rate_joke",
+                    json={'body': form.body.data},
+                    timeout=2
+                )
 
-        except requests.exceptions.RequestException:
-            flash("AI Service invalid or down.", "warning")
+                if api_resp.status_code == 200:
+                    ai_data = api_resp.json() or {}
+                    ai_rating = ai_data.get('rating')
+                    ai_score = ai_data.get('score')
+                    flash(f"AI Analysis: {ai_rating} (Score: {ai_score})", "info")
+                else:
+                    flash("AI service responded with a non-200 status.", "warning")
 
-        # 3. Standard Save Logic (Unchanged)
-        joke = Joke(body=form.body.data, author=current_user)
-        db.session.add(joke)
-        # ... (commit and redirect)= JokeForm()
-    if form.validate_on_submit():
-        joke = Joke(body=form.body.data, author=current_user)
+            except requests.exceptions.RequestException:
+                # Graceful degradation: we still create the Joke with ai_* = None
+                flash("AI service unavailable. Saved your joke without AI fields.", "warning")
+
+        # 2) Create & save the Joke regardless of AI outcome
+        joke = Joke(
+            body=form.body.data,
+            author=current_user,
+            ai_rating=ai_rating,
+            ai_score=ai_score
+        )
         db.session.add(joke)
         db.session.commit()
-        flash('Your joke has been submitted!')
+        flash('Your joke has been submitted!', 'success')
         return redirect(url_for('index'))
 
     return render_template('submit_joke.html', title='Submit Joke', form=form)

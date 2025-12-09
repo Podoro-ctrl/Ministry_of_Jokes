@@ -46,6 +46,10 @@ class Joke(db.Model):
 
     ratings = db.relationship('Rating', backref='joke', lazy='dynamic')
 
+    ai_rating = db.Column(db.String(30), nullable=True)
+
+    ai_score = db.Column(db.Integer, nullable=True)
+
     def average_rating(self):
         """Calculates the average rating for this joke."""
         avg = (

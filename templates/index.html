@@ -20,12 +20,21 @@
           (on {{ joke.timestamp.strftime('%Y-%m-%d') }})
         </span>
         {% if joke.author == current_user %}
-     <a href="{{ url_for('edit_joke', joke_id=joke.id) }}">📝</a>
- {% elif current_user.role == 'admin' %}
-     <a href="{{ url_for('admin_edit_joke', joke_id=joke.id) }}">📝</a>
- {% endif %}
+          <a href="{{ url_for('edit_joke', joke_id=joke.id) }}">📝</a>
+        {% elif current_user.role == 'admin' %}
+          <a href="{{ url_for('admin_edit_joke', joke_id=joke.id) }}">📝</a>
+        {% endif %}
       </p>
-      <p>{{ joke.body }}</p>
+
+      <p>
+        {{ joke.body }}
+        {% if joke.ai_rating %}
+          <span class="badge bg-secondary">{{ joke.ai_rating }}</span>
+        {% endif %}
+        {% if joke.ai_score is not none %}
+          <span class="badge bg-info">Score: {{ joke.ai_score }}</span>
+        {% endif %}
+      </p>
     </div>
   {% else %}
     <p>No jokes yet! Be the first to submit one.</p>

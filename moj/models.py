@@ -44,19 +44,21 @@ class Joke(db.Model):
     )
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
 
+    ai_rating = db.Column(db.String(30), nullable=True)
+    ai_score = db.Column(db.Integer, nullable=True)
+
     ratings = db.relationship('Rating', backref='joke', lazy='dynamic')
 
     def average_rating(self):
-        """Calculates the average rating for this joke."""
         avg = (
             db.session.query(func.avg(Rating.score))
             .filter(Rating.joke_id == self.id)
-            .scalar()  # .scalar() returns a single value (or None)
+            .scalar()
         )
         return round(avg, 1) if avg else "Not rated"
 
     def __repr__(self):
-        return '<Joke {}>'.format(self.body)
+        return f'<Joke {self.body}>'
 
 
 class Rating(db.Model):

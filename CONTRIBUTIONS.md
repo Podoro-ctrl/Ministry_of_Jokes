@@ -272,3 +272,9 @@ This test helps ensure that future changes to the code don't result in new issue
 * **Chosen PR:** https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/56
 * **Justification:** It implemented all required features and included thorough documentation.
 * **Reflection:** We added a script (`boot.sh`) to run migrations automatically. We couldn't run docker-compose exec web flask db upgrade because it needed to be done each time which is a lot of work. hat is why we creat boot.sh to automate the process.
+
+#### HW 11 (A16): Persisting the AI Analysis
+* **Date:** 2025-08-12
+* **Chosen PR:** https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/62
+* **Justification:** The first to be done with all required features properly implemented.
+* **Reflection:** Flask db migrate analyzes our SQLAlchemy models and generates a Python migration script describing what database changes are needed, but doesn't modify the database itself. Flask db upgrade is the command that actually executes those migration scripts and changes our production PostgreSQL database by running SQL commands.

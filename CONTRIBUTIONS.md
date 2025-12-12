@@ -271,4 +271,16 @@ This test helps ensure that future changes to the code don't result in new issue
 * **Date:** 2025-12-05
 * **Chosen PR:** https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/56
 * **Justification:** It implemented all required features and included thorough documentation.
-* **Reflection:** We added a script (`boot.sh`) to run migrations automatically. We couldn't run docker-compose exec web flask db upgrade because it needed to be done each time which is a lot of work. hat is why we creat boot.sh to automate the process.
+* **Reflection:** We added a script (`boot.sh`) to run migrations automatically. We couldn't run docker-compose exec web flask db upgrade because it needed to be done each time which is a lot of work. That is why we create boot.sh to automate the process.
+
+#### ICE 17: "The API Blueprint"
+* **Date:** 2025-XX-XX
+* **Roles:**
+    * Repo Admin: `@liansia`
+    * Process Lead: `@jonlongf`
+    * Dev Crew (API): `@trimedio`
+    * QA Crew: `@al47`
+* **Summary:** Created the /api/jokes endpoint to serve joke data as JSON and added flask-cors to enable external, cross-origin access.
+* **Reflection:** SQLAlchemy models contain a lot of internal attributes, lazy-loaded relationships, and Python objects like datetime that JSON doesn’t know how to serialize on its own. Because of that, Flask can’t automatically turn a Joke object into JSON without throwing an error.
+* **Evidence:**
+    * Screenshot of the browser displaying the JSON output from /api/jokes.

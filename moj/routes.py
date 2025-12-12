@@ -1,5 +1,5 @@
 from moj import app, db
-from flask import render_template, redirect, url_for, request, flash, abort
+from flask import render_template, redirect, url_for, request, flash, abort, jsonify
 from flask_login import login_user, logout_user, current_user, login_required
 from moj.decorators import admin_required, author_required
 from moj.models import User, Joke, Rating, UserAction
@@ -32,33 +32,46 @@ def index():
 @login_required
 def submit_joke():
     form = JokeForm()
+
     if form.validate_on_submit():
-        # 1. Call the AI Service
-        ai_url = app.config['AI_SERVICE_URL']
+
+        ai_rating = None
+        ai_score = None
+
+        ai_url = app.config.get('AI_SERVICE_URL')
         try:
-            # Send the joke text to the AI
             response = requests.post(
                 f"{ai_url}/rate_joke",
                 json={'body': form.body.data},
-                timeout=2  # Don't hang forever!
+                timeout=2
             )
-            data = response.json()  # e.g. {'rating': 'Dad Joke', 'score': 2}
 
-            # 2. Just Flash it (for now)
-            flash(f"AI Analysis: {data.get('rating')} (Score: {data.get('score')})", "info")
+            if response.status_code == 200:
+                ai_data = response.json()  # e.g., {"rating": "Dad Joke", "score": 2}
+                ai_rating = ai_data.get("rating")
+                ai_score = ai_data.get("score")
+
+                flash(
+                    f"AI Analysis: {ai_rating} (Score: {ai_score})",
+                    "info"
+                )
+            else:
+                flash("AI Service returned an error.", "warning")
 
         except requests.exceptions.RequestException:
-            flash("AI Service invalid or down.", "warning")
+            flash("AI Service unavailable. Joke saved without AI rating.", "warning")
 
-        # 3. Standard Save Logic (Unchanged)
-        joke = Joke(body=form.body.data, author=current_user)
-        db.session.add(joke)
-        # ... (commit and redirect)= JokeForm()
-    if form.validate_on_submit():
-        joke = Joke(body=form.body.data, author=current_user)
+        joke = Joke(
+            body=form.body.data,
+            author=current_user,
+            ai_rating=ai_rating,   # NEW FIELD
+            ai_score=ai_score      # NEW FIELD
+        )
+
         db.session.add(joke)
         db.session.commit()
-        flash('Your joke has been submitted!')
+
+        flash("Your joke has been submitted!", "success")
         return redirect(url_for('index'))
 
     return render_template('submit_joke.html', title='Submit Joke', form=form)
@@ -374,3 +387,21 @@ def my_activity():
         title='My Activity',
         actions=actions
     )
+
+
+@app.route('/api/jokes', methods=['GET'])
+def api_jokes():
+    jokes = Joke.query.order_by(Joke.timestamp.desc()).all()
+
+    jokes_list = []
+    for joke in jokes:
+        jokes_list.append({
+            'id': joke.id,
+            'body': joke.body,
+            'timestamp': joke.timestamp.isoformat() if joke.timestamp else None,
+            'author_username': joke.author.username,
+            'ai_rating': joke.ai_rating
+            # NOTE: Only expose data you want the public to see!
+        })
+
+    return jsonify({'jokes': jokes_list, 'count': len(jokes_list)})

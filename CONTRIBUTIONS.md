@@ -274,7 +274,7 @@ This test helps ensure that future changes to the code don't result in new issue
 * **Reflection:** We added a script (`boot.sh`) to run migrations automatically. We couldn't run docker-compose exec web flask db upgrade because it needed to be done each time which is a lot of work. That is why we create boot.sh to automate the process.
 
 #### ICE 17: "The API Blueprint"
-* **Date:** 2025-XX-XX
+* **Date:** 2025-12-08
 * **Roles:**
     * Repo Admin: `@liansia`
     * Process Lead: `@jonlongf`
@@ -284,3 +284,9 @@ This test helps ensure that future changes to the code don't result in new issue
 * **Reflection:** SQLAlchemy models contain a lot of internal attributes, lazy-loaded relationships, and Python objects like datetime that JSON doesn’t know how to serialize on its own. Because of that, Flask can’t automatically turn a Joke object into JSON without throwing an error.
 * **Evidence:**
     * Screenshot of the browser displaying the JSON output from /api/jokes.
+
+#### HW 11 (A16): Persisting the AI Analysis
+* **Date:** 2025-12-08
+* **Chosen PR:** https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/pull/62
+* **Justification:** The first to be done with all required features properly implemented.
+* **Reflection:** Flask db migrate analyzes our SQLAlchemy models and generates a Python migration script describing what database changes are needed, but doesn't modify the database itself. Flask db upgrade is the command that actually executes those migration scripts and changes our production PostgreSQL database by running SQL commands.

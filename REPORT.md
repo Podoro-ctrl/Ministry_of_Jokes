@@ -37,3 +37,13 @@
 **The Tradeoff:** The team accepts that some bugs will only show up in production: differences in SQL syntax, indexing behavior, transaction semantics, or performance characteristics between SQLite and Postgres. They also lose the chance to practice realistic debugging and migration workflows in dev, and they risk subtle data issues when features depend on Postgres-specific behavior.
 
 **The Forward:** However, the trade-offs are that some database bugs and performance issues will only appear in production because SQLite and Postgres behave differently. To stay flexible, the team uses an ORM and stores database settings in environment variables. Later, if the app grows or becomes more important, they can switch dev to Postgres (for example with docker-compose) by only changing config, not the main application code.
+
+## Section C: Engineering Pragmatism Review
+
+**12-Factor Justification**
+- **Config (Factor III):** The rule says config lives in the environment, not in code. `moj/config.py` pulls `SECRET_KEY`, `DATABASE_URL`, and `AI_SERVICE_URL` from env vars; we knowingly keep a default secret and SQLite fallback to keep local setup painless. Because A13 moved the admin check into `moj/decorators.py`, the only hard-coded role string is centralized—changing it for production is a single edit instead of three route patches.
+- **Backing Services (Factor IV):** The rule treats data stores and external services as attached resources. Compose wires Postgres and the AI scorer at runtime (`docker-compose.yml`), and the app reads their URLs from config (`moj/config.py`). With RBAC centralized, we can swap SQLite for Postgres or point to a new AI endpoint without touching each admin route (`moj/routes.py`), which keeps the service portable.
+- **Dev/Prod Parity (Factor X):** The rule asks for environments that behave alike. We run the same Flask code and tests everywhere, using in-memory SQLite for speed in tests (`tests/test_admin_user.py`) and Postgres in Compose for realism. A13’s decorator keeps the 403/200 contract identical across both engines, and the admin tests enforce that parity.
+
+**Decoupling (API-First)**
+- **The Rule:** Start from the contract so clients stay loosely coupled. We expose JSON like `/api/jokes` (`moj/routes.py`) and call the AI scorer over HTTP (`moj/routes.py`, `ai-service/ai_rater.py`), so templates are just one consumer. Versus a monolith, this lets us trade out the AI provider or add a mobile app that reuses the same endpoints once token auth is layered in—no need to rewrite server-side HTML flows, just honor the existing contract.

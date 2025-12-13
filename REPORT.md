@@ -38,6 +38,26 @@
 
 **The Forward:** However, the trade-offs are that some database bugs and performance issues will only appear in production because SQLite and Postgres behave differently. To stay flexible, the team uses an ORM and stores database settings in environment variables. Later, if the app grows or becomes more important, they can switch dev to Postgres (for example with docker-compose) by only changing config, not the main application code.
 
+## FINAL REPORT
+## Section A: Architectural Blueprint
+**Diagram:**
+           (Browser)
+        frontend (HTML/CSS/JS)
+                 |
+                 |  HTTP (GET/POST)
+                 v
+        web (Flask + SQLAlchemy)
+          |                 |
+          | DB connection   | HTTP (JSON request/response)
+          v                 v
+     db (Postgres)     ai-service (rating API)
+**Component Definition:**
+- **web:** This is the main application server, so it handles routes, auth, form validation, and ensures calls to the DB and AI service. It commmunicates with db via a database connection and with ai-service via HTTP.
+- **db:** This is for persistent storage of users, jokes, ratings, actions, etc. It communicates with the web over a DB connection.
+- **ai-service:** This is a separate microservice that performs AI analysis. It communicates with the web over HTTP.
+- **frontend:** This is the user-facing UI in the browser. It renders pages, submits forms, and displays results and flash messages. It communicates with web over HTTP (GET/POST).
+
+
 ## Section C: Engineering Pragmatism Review
 
 **12-Factor Justification**

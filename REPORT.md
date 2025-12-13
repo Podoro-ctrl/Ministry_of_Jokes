@@ -51,6 +51,8 @@
           | DB connection   | HTTP (JSON request/response)
           v                 v
      db (Postgres)     ai-service (rating API)
+![BB](https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/assets/29674/af7816a7-3ad1-4023-adda-66f24324bc8b)
+
 **Component Definition:**
 - **web:** This is the main application server, so it handles routes, auth, form validation, and ensures calls to the DB and AI service. It commmunicates with db via a database connection and with ai-service via HTTP.
 - **db:** This is for persistent storage of users, jokes, ratings, actions, etc. It communicates with the web over a DB connection.

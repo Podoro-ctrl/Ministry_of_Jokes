@@ -41,16 +41,6 @@
 ## FINAL REPORT
 ## Section A: Architectural Blueprint
 **Diagram:**
-           (Browser)
-        frontend (HTML/CSS/JS)
-                 |
-                 |  HTTP (GET/POST)
-                 v
-        web (Flask + SQLAlchemy)
-          |                 |
-          | DB connection   | HTTP (JSON request/response)
-          v                 v
-     db (Postgres)     ai-service (rating API)
 ![BB](https://github.iu.edu/FA25-SE1-Team20/FA25-SE1-Team20-moj/assets/29674/af7816a7-3ad1-4023-adda-66f24324bc8b)
 
 **Component Definition:**

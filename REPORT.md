@@ -49,6 +49,30 @@
 - **ai-service:** This is a separate microservice that performs AI analysis. It communicates with the web over HTTP.
 - **frontend:** This is the user-facing UI in the browser. It renders pages, submits forms, and displays results and flash messages. It communicates with web over HTTP (GET/POST).
 
+## Section B: Security and Auditing Narrative
+
+### Authentication
+The application uses flask login to manage user authentication and session handling. Flask login is secure and well supported for mechanisms such as authhenticating user across requests.
+
+User credentials are protected through password hashing. As shown in the source code for `models.py`. The password is never stored in plain text and during credential verification, the hashed password is compared to the stored hash. Never exposing the raw password.
+
+Upon authentication, the `login_user` function establishes a session for the user. Flask login stores the user's ID in a secure cookie, this makes sure that the session is secure and prevents data exposure.
+
+### Authorization
+The application enforces RBAC (Role-Based Access Control) using a custom decorator. Administrative routes are protected by an `admin_required` decorator, which restricts access exclusively to authenticated users with the `admin` role.
+
+The decorator executes before the route handler and performs two checks: it verifies that the user is authenticated and confirms that the user’s role is set to `"admin"`. If either condition fails, the request is immediately rejected with a `403 Forbidden` response, preventing unauthorized access or privilege escalation.
+
+For code, check `moj/decorators.py`.
+
+The application maintains a persistent audit trail using a dedicated UserAction database model. Security relevant events such as user logins and administrative actions are recorded with a timestamp, the acting user, the action type, and the affected resource.
+
+Administrative actions, including editing jokes or modifying user roles, require a justification that is stored alongside the audit record. These logs are persisted in the database and are viewable through the admin panel as well as individual user activity pages, providing transparency and accountability.
+
+Example audit log entry is shown below:
+
+2025-12-12 12:00:00 | user=admin | action=ADMIN_EDIT_JOKE | target=Joke:12 | justification="Inappropriate content"
+
 
 ## Section C: Engineering Pragmatism Review
 
